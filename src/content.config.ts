@@ -1,8 +1,9 @@
-import { file } from "astro/loaders";
-import { defineCollection, z } from "astro:content";
+import { file, glob } from "astro/loaders";
+import { z } from "astro/zod";
+import { defineCollection } from "astro:content";
 
 const blog = defineCollection({
-  type: "content",
+  loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
@@ -16,13 +17,14 @@ const blog = defineCollection({
 });
 
 const work = defineCollection({
-  type: "content",
+  loader: glob({ pattern: "**/*.md", base: "./src/content/work" }),
   schema: z.object({
     company: z.string(),
     role: z.string(),
     dateStart: z.coerce.date(),
-    dateEnd: z.union([z.coerce.date(), z.string()]),
-    url: z.string().url(),
+    /** Leave out for a current role. */
+    dateEnd: z.coerce.date().optional(),
+    url: z.url(),
   }),
 });
 
@@ -33,15 +35,14 @@ const projects = defineCollection({
       slug: z.string(),
       title: z.string(),
       description: z.string(),
-      draft: z.boolean().optional(),
+      draft: z.boolean().default(false),
+      /** Position on the home page; leave out to hide it there. */
+      featured: z.number().optional(),
+      /** Position in the home page's "building now" section. */
+      latest: z.number().optional(),
       icon: image(),
       date: z.coerce.date(),
-      links: z.array(
-        z.object({
-          title: z.string(),
-          url: z.string().url(),
-        }),
-      ),
+      links: z.array(z.object({ title: z.string(), url: z.url() })),
     }),
 });
 

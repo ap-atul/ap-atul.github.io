@@ -50,7 +50,7 @@ export const landings: Landing[] = [
       "Squeeze compresses videos on Android up to 80% smaller. Batch compression, HEVC, works fully offline.",
     icon: squeezeIcon,
     theme: "squeeze",
-    playUrl: "https://play.google.com/store/apps/details?id=in.atulpatare.video",
+    playUrl: "https://play.google.com/store/apps/details?id=in.atulpatare.video&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dlanding%26utm_campaign%3Dsqueeze",
     badges: ["Up to 80% smaller", "Batch & background", "H.265 / HEVC", "100% offline"],
     features: [
       {
@@ -121,7 +121,7 @@ export const landings: Landing[] = [
       "FormFit resizes photos and signatures to the exact KB and pixel size for SSC, UPSC, IBPS, NEET, PAN and passport forms. Offline, no ads.",
     icon: formfitIcon,
     theme: "formfit",
-    playUrl: "https://play.google.com/store/apps/details?id=in.atulpatare.compress",
+    playUrl: "https://play.google.com/store/apps/details?id=in.atulpatare.compress&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dlanding%26utm_campaign%3Dformfit",
     badges: ["Exam presets", "Signature cleaner", "English & हिन्दी", "No ads, no watermark"],
     features: [
       {
@@ -192,7 +192,7 @@ export const landings: Landing[] = [
     icon: mangadIcon,
     theme: "mangad",
     heroShots: [2, 3],
-    playUrl: "https://play.google.com/store/apps/details?id=in.atulpatare.ranobem.pro",
+    playUrl: "https://play.google.com/store/apps/details?id=in.atulpatare.ranobem.pro&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dlanding%26utm_campaign%3Dranobem",
     badges: ["No ads", "New chapter alerts", "AniList sync", "EPUB downloads"],
     features: [
       {
@@ -258,7 +258,7 @@ export const landings: Landing[] = [
       "Ranobe is a simple, open-source light novel reader for Android with multiple sources, EPUB export and a customisable reader.",
     icon: ranobeIcon,
     theme: "ranobe",
-    playUrl: "https://play.google.com/store/apps/details?id=org.ranobe.downloader",
+    playUrl: "https://play.google.com/store/apps/details?id=org.ranobe.downloader&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dlanding%26utm_campaign%3Dranobe",
     extraLinks: [
       { title: "GitHub", url: "https://github.com/ranobe-org/ranobe" },
       { title: "Discord", url: "https://discord.gg/6CQ6u64dca" },

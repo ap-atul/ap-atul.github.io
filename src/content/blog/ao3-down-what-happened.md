@@ -6,6 +6,8 @@ keywords: "ao3 down, archive of our own outage, ao3 security incident, otw statu
 tags: ["ao3", "fanfiction", "reading"]
 ---
 
+> **Update:** AO3 came back online on 15 November 2026. See [ao3 is back: what changed and what you should do now](/blog/ao3-is-back).
+
 > **Note:** This post reflects what was publicly known as of 13 November 2026. Things are moving, so always check the official [OTW status page](https://www.otwstatus.org/) for the latest.
 
 If you tried to open [Archive of Our Own](https://archiveofourown.org) in the last two weeks and got a maintenance page, you're not alone. AO3, home to more than 18 million fanworks, has been offline since 29 October 2026. Here is what happened, what is confirmed, what is still unknown, and what you should do about it.

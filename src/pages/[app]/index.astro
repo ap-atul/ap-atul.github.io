@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import { landings, type Landing } from "../../lib/landings";
 
 import "@fontsource/space-grotesk/400.css";
@@ -26,6 +26,12 @@ const privacyUrl = `/${app.slug}/privacy-policy`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const title = `${app.name}: ${app.tagline}`;
 const [front, back] = (app.heroShots ?? [0, 1]).map((i) => app.shots[i]);
+// Resized copies of the icon (some sources are 512px and would otherwise ship as-is),
+// kept in the source's own format: re-encoding a small WebP as PNG makes it bigger.
+const iconFormat = app.icon.format === "webp" ? "webp" : "png";
+const favicon = await getImage({ src: app.icon, width: 64, height: 64, format: iconFormat });
+const ogSize = Math.min(256, app.icon.width);
+const ogImage = await getImage({ src: app.icon, width: ogSize, height: ogSize, format: iconFormat });
 ---
 
 <!doctype html>
@@ -36,12 +42,12 @@ const [front, back] = (app.heroShots ?? [0, 1]).map((i) => app.shots[i]);
     <title>{title}</title>
     <meta name="description" content={app.metaDescription} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href={app.icon.src} />
+    <link rel="icon" href={favicon.src} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={app.metaDescription} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(app.icon.src, Astro.site)} />
+    <meta property="og:image" content={new URL(ogImage.src, Astro.site)} />
     <meta name="twitter:card" content="summary" />
   </head>
   <body class={`t-${app.theme}`}>

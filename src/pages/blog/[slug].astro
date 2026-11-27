@@ -1,0 +1,66 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { getPosts } from "@/lib/content";
+import { formatDate, readingTime } from "@/lib/format";
+import { type CollectionEntry, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<"blog">;
+  newer?: CollectionEntry<"blog">;
+  older?: CollectionEntry<"blog">;
+}
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+const { title, description, date, tags, image, keywords } = post.data;
+---
+
+<Layout title={title} description={description} keywords={keywords} image={image?.src} type="article">
+  <a href="/blog" class="label transition-colors hover:text-neutral-900 dark:hover:text-neutral-100">← blog</a>
+
+  <header class="mt-8 mb-10">
+    <h1 class="text-3xl leading-tight sm:text-4xl">{title}</h1>
+    <div class="mt-3 flex flex-wrap gap-x-2 text-sm text-muted">
+      <time datetime={date.toISOString()}>{formatDate(date)}</time>
+      <span>·</span>
+      <span>{readingTime(post.body)}</span>
+      {tags.length > 0 && <span>·</span>}
+      {tags.map((t) => <span>#{t}</span>)}
+    </div>
+  </header>
+
+  {image && <img src={image.src} alt="" class="mb-10 aspect-[3/1] w-full rounded-lg object-cover" />}
+
+  <article class="post">
+    <Content />
+  </article>
+
+  {
+    (newer || older) && (
+      <nav class="mt-16 grid gap-6 border-t border-neutral-200 pt-6 text-sm sm:grid-cols-2 dark:border-neutral-800">
+        {older ? (
+          <a href={`/blog/${older.id}`} class="group">
+            <div class="label">← older</div>
+            <div class="mt-1 text-neutral-900 group-hover:underline dark:text-neutral-100">{older.data.title}</div>
+          </a>
+        ) : (
+          <span />
+        )}
+        {newer && (
+          <a href={`/blog/${newer.id}`} class="group sm:text-right">
+            <div class="label">newer →</div>
+            <div class="mt-1 text-neutral-900 group-hover:underline dark:text-neutral-100">{newer.data.title}</div>
+          </a>
+        )}
+      </nav>
+    )
+  }
+</Layout>

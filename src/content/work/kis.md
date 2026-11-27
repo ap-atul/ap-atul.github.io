@@ -1,9 +1,8 @@
 ---
 company: "KIS Academics, Melbourne"
 role: "Project Lead"
-dateStart: "01/06/2024"
-dateEnd: "current"
+dateStart: "2024-06-01"
 url: "https://kisacademics.com"
 ---
 
-Responsible for building applications from front to back, mostly using Nodejs with Fastify, Typescript and MySQL(Planetscale) as the database. 
+Responsible for building applications from front to back, mostly using Node.js with Fastify, TypeScript and MySQL (PlanetScale) as the database.

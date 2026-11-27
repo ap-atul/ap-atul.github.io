@@ -1,5 +1,35 @@
 [
   {
+    "slug": "ficgems",
+    "title": "FicGems",
+    "description": "A directory and tracker for web fiction on Royal Road and Wattpad. It hosts no chapters and sends you to the source to read.",
+    "draft": false,
+    "icon": "./assets/ficgems.png",
+    "date": "2026-11-27",
+    "links": [
+      {
+        "title": "website",
+        "url": "https://ficgems.com/?utm_source=atulpatare.in&utm_medium=projects&utm_campaign=portfolio"
+      }
+    ],
+    "latest": 3
+  },
+  {
+    "slug": "fablespace",
+    "title": "FableSpace",
+    "description": "A home for web fiction: read, write and talk about stories, on the web and on your phone.",
+    "draft": false,
+    "icon": "./assets/fablespace.png",
+    "date": "2026-10-28",
+    "links": [
+      {
+        "title": "website",
+        "url": "https://fablespace.space/?utm_source=atulpatare.in&utm_medium=projects&utm_campaign=portfolio"
+      }
+    ],
+    "latest": 2
+  },
+  {
     "slug": "pottery-circle",
     "title": "Pottery Circle",
     "description": "A simple, fun casual game.",
@@ -17,9 +47,10 @@
       },
       {
         "title": "play store",
-        "url": "https://play.google.com/store/apps/details?id=app.atulpatare.potterycircle"
+        "url": "https://play.google.com/store/apps/details?id=app.atulpatare.potterycircle&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dprojects%26utm_campaign%3Dportfolio"
       }
-    ]
+    ],
+    "featured": 3
   },
   {
     "slug": "puzzle-arcade",
@@ -39,7 +70,7 @@
       },
       {
         "title": "play store",
-        "url": "https://play.google.com/store/apps/details?id=in.atulpatare.puzzlearcade"
+        "url": "https://play.google.com/store/apps/details?id=in.atulpatare.puzzlearcade&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dprojects%26utm_campaign%3Dportfolio"
       }
     ]
   },
@@ -61,7 +92,7 @@
       },
       {
         "title": "play store",
-        "url": "https://play.google.com/store/apps/details?id=in.atulpatare.largo"
+        "url": "https://play.google.com/store/apps/details?id=in.atulpatare.largo&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dprojects%26utm_campaign%3Dportfolio"
       }
     ]
   },
@@ -83,7 +114,7 @@
       },
       {
         "title": "play store",
-        "url": "https://play.google.com/store/apps/details?id=in.atulpatare.nimi"
+        "url": "https://play.google.com/store/apps/details?id=in.atulpatare.nimi&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dprojects%26utm_campaign%3Dportfolio"
       }
     ]
   },
@@ -105,9 +136,10 @@
       },
       {
         "title": "play store",
-        "url": "https://play.google.com/store/apps/details?id=in.atulpatare.kiri"
+        "url": "https://play.google.com/store/apps/details?id=in.atulpatare.kiri&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dprojects%26utm_campaign%3Dportfolio"
       }
-    ]
+    ],
+    "latest": 1
   },
   {
     "slug": "cleanswipe",
@@ -127,7 +159,7 @@
       },
       {
         "title": "play store",
-        "url": "https://play.google.com/store/apps/details?id=in.atulpatare.cleanswipe"
+        "url": "https://play.google.com/store/apps/details?id=in.atulpatare.cleanswipe&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dprojects%26utm_campaign%3Dportfolio"
       }
     ]
   },
@@ -149,7 +181,7 @@
       },
       {
         "title": "play store",
-        "url": "https://play.google.com/store/apps/details?id=in.atulpatare.video"
+        "url": "https://play.google.com/store/apps/details?id=in.atulpatare.video&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dprojects%26utm_campaign%3Dportfolio"
       }
     ]
   },
@@ -171,7 +203,7 @@
       },
       {
         "title": "play store",
-        "url": "https://play.google.com/store/apps/details?id=in.atulpatare.compress"
+        "url": "https://play.google.com/store/apps/details?id=in.atulpatare.compress&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dprojects%26utm_campaign%3Dportfolio"
       }
     ]
   },
@@ -193,9 +225,10 @@
       },
       {
         "title": "play store",
-        "url": "https://play.google.com/store/apps/details?id=in.atulpatare.ranobem.pro"
+        "url": "https://play.google.com/store/apps/details?id=in.atulpatare.ranobem.pro&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dprojects%26utm_campaign%3Dportfolio"
       }
-    ]
+    ],
+    "featured": 1
   },
   {
     "slug": "music-player-lite",
@@ -211,7 +244,7 @@
       },
       {
         "title": "play-store",
-        "url": "https://play.google.com/store/apps/details?id=com.atul.musicplayer"
+        "url": "https://play.google.com/store/apps/details?id=com.atul.musicplayer&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dprojects%26utm_campaign%3Dportfolio"
       }
     ]
   },
@@ -241,8 +274,9 @@
       },
       {
         "title": "play-store",
-        "url": "https://play.google.com/store/apps/details?id=org.ranobe.downloader"
+        "url": "https://play.google.com/store/apps/details?id=org.ranobe.downloader&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dprojects%26utm_campaign%3Dportfolio"
       }
-    ]
+    ],
+    "featured": 2
   }
 ]

@@ -1,91 +1,113 @@
 ---
-import ArrowCard from "@components/ArrowCard.astro";
-import Container from "@components/Container.astro";
-import Link from "@components/Link.astro";
-import { HOME, SITE, SOCIALS } from "@consts";
-import PageLayout from "@layouts/PageLayout.astro";
-import { getCollection } from "astro:content";
+import AppIcon from "@/components/AppIcon.astro";
+import PostList from "@/components/PostList.astro";
+import Section from "@/components/Section.astro";
+import { SITE, SOCIALS } from "@/consts";
+import Layout from "@/layouts/Layout.astro";
+import { getPosts, getProjects, getWork } from "@/lib/content";
+import { hostname, shortName, yearRange } from "@/lib/format";
 
-const blog = (await getCollection("blog"))
-  .filter((post) => !post.data.draft)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, SITE.NUM_POSTS_ON_HOMEPAGE);
+const posts = (await getPosts()).slice(0, 5);
+const projects = await getProjects();
+const pick = (key: "featured" | "latest") =>
+  projects.filter((p) => p[key] !== undefined).sort((a, b) => a[key]! - b[key]!);
+const apps = pick("featured");
+const latest = pick("latest");
+const work = await getWork();
 ---
 
-<PageLayout title={HOME.TITLE} description={HOME.DESCRIPTION}>
-  <Container>
-    <h1 class="animate font-semibold text-2xl text-black dark:text-white">
-      hi, i'm atul <span class="text-xl">👋🏻</span>
-    </h1>
-    <div class="space-y-16">
-      <section>
-        <article class="space-y-4">
-          <p class="animate">
-            i am full-stack developer by profession. i love to create. i work on
-            lot of stuff, like work at a company full-time, part-time open
-            source builder and sometime as a freelancer.
-          </p>
-          <p class="animate">
-            you could see what im working on my <Link
-              external
-              href="https://github.com/ap-atul">github</Link
-            >
-          </p>
-          <p class="animate">
-            <strong>why smallcase?</strong>
-            <i>better to read and doesn't distract!</i>
-          </p>
-        </article>
-      </section>
+<Layout>
+  <h1 class="text-3xl sm:text-4xl">hi, i'm atul.</h1>
+  <div class="mt-5 space-y-4">
+    <p>
+      i make apps. the one most people know is{" "}
+      <a class="link" href="/ranobe">ranobe</a>, an open-source light novel reader for android.
+    </p>
+    <p>this site is where my apps live, plus notes on building them.</p>
+  </div>
 
-      <section class="animate space-y-6">
-        <div class="flex flex-wrap gap-y-2 items-center justify-between">
-          <h5 class="font-semibold text-black dark:text-white">latest posts</h5>
-          <Link href="/blog"> see more </Link>
-        </div>
-        <ul class="flex flex-col gap-4">
-          {
-            blog.map((post) => (
-              <li>
-                <ArrowCard entry={post} />
-              </li>
-            ))
-          }
-        </ul>
-      </section>
-
-      <section class="animate space-y-4">
-        <h5 class="font-semibold text-black dark:text-white">wanna connect</h5>
-        <article>
-          <p>
-            if you want to get in touch with me about something or just to say
-            hi, reach out on social media or send me an email.
-          </p>
-        </article>
-        <ul class="flex flex-wrap gap-2 text-sm">
-          {
-            SOCIALS.map((SOCIAL) => (
-              <li class="flex gap-x-2 text-nowrap">
-                <Link
-                  href={SOCIAL.HREF}
-                  external
-                  aria-label={`${SITE.NAME} on ${SOCIAL.NAME}`}
-                >
-                  {SOCIAL.NAME}
-                </Link>
-              </li>
-            ))
-          }
-          <li class="line-clamp-1">
-            <Link
-              href={`mailto:${SITE.EMAIL}`}
-              aria-label={`Email ${SITE.NAME}`}
-            >
-              {SITE.EMAIL}
-            </Link>
+  <Section title="building now">
+    <ul class="-my-3 divide-y divide-neutral-200 dark:divide-neutral-800">
+      {
+        latest.map((p) => (
+          <li>
+            <a href={p.href} class="group flex items-start gap-4 py-4">
+              <AppIcon src={p.icon} size={44} />
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-baseline gap-x-2">
+                  <span class="font-medium text-neutral-900 decoration-accent decoration-[1.5px] underline-offset-4 group-hover:underline dark:text-neutral-50">
+                    {shortName(p.title)}
+                  </span>
+                  <span class="text-sm text-muted">{hostname(p.href)}</span>
+                </div>
+                <p class="mt-0.5 text-[15px] text-muted">{p.description}</p>
+              </div>
+            </a>
           </li>
-        </ul>
-      </section>
-    </div>
-  </Container>
-</PageLayout>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section title="apps" more={{ href: "/projects", label: "all projects" }}>
+    <ul class="grid gap-x-6 gap-y-2 sm:grid-cols-2">
+      {
+        apps.map((app) => (
+          <li class="min-w-0">
+            <a
+              href={app.href}
+              class="-mx-3 flex items-center gap-3.5 rounded-xl px-3 py-2.5 transition-colors hover:bg-neutral-200/50 dark:hover:bg-neutral-900"
+            >
+              <AppIcon src={app.icon} size={40} />
+              <div class="min-w-0">
+                <div class="font-medium text-neutral-900 dark:text-neutral-100">{shortName(app.title)}</div>
+                <p class="truncate text-[15px] text-muted">{app.description}</p>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section title="writing" more={{ href: "/blog", label: "all posts" }}>
+    <PostList posts={posts} />
+  </Section>
+
+  <Section title="work" more={{ href: "/work", label: "more" }}>
+    <ul class="-my-2.5">
+      {
+        work.map((w) => (
+          <li class="flex items-baseline justify-between gap-6 py-2.5">
+            <span>
+              <a href={w.data.url} class="text-neutral-900 dark:text-neutral-100">
+                {w.data.company}
+              </a>
+              <span class="text-muted"> · {w.data.role.toLowerCase()}</span>
+            </span>
+            <span class="shrink-0 text-sm text-muted tabular-nums">
+              {yearRange(w.data.dateStart, w.data.dateEnd)}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section title="say hi">
+    <p>
+      want to talk about an app, a bug, or work? email me at{" "}
+      <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>, or find me on{" "}
+      {
+        SOCIALS.slice(0, 4).map((s, i, arr) => (
+          <>
+            <a class="link" href={s.href}>
+              {s.name}
+            </a>
+            {i < arr.length - 2 ? ", " : i === arr.length - 2 ? " and " : "."}
+          </>
+        ))
+      }
+    </p>
+  </Section>
+</Layout>

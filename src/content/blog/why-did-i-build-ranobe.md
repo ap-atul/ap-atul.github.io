@@ -48,7 +48,7 @@ Recently, I updated the code by going through each source and checking if it all
 
 Since, I don't own the content on the app, I can't officially publish this app on the play store; its violation of their policy, but I figured out how they identify that. When they run the app, they check for external site calls, if they identify external sites and data fetching they block it; that's my overall impression.
 
-So, I wrote another app, ranobe [downloader](https://play.google.com/store/apps/details?id=org.ranobe.ranobe), this app does the same thing, but instead of allowing users to read it, you can dowload the entire novel as an epub. I updated the existing app, added a search bar instead of directly browsing everything.
+So, I wrote another app, ranobe [downloader](https://play.google.com/store/apps/details?id=org.ranobe.ranobe&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dblog%26utm_campaign%3Dwhy-did-i-build-ranobe), this app does the same thing, but instead of allowing users to read it, you can dowload the entire novel as an epub. I updated the existing app, added a search bar instead of directly browsing everything.
 
 This allowed me to publish the app without being suspected for content violation. Not only that, but I was able to add Advertisement to the app.
 
