@@ -9,13 +9,14 @@ const { title, more } = Astro.props;
 <section class="mt-16">
   <div class="mb-5 flex items-baseline justify-between">
     <h2 class="label">{title}</h2>
-    {
-      more && (
-        <a href={more.href} class="text-sm text-muted transition-colors hover:text-neutral-900 dark:hover:text-neutral-100">
-          {more.label} →
-        </a>
-      )
-    }
+    {more && (
+      <a
+        href={more.href}
+        class="text-sm text-muted transition-colors hover:text-neutral-900 dark:hover:text-neutral-100"
+      >
+        {more.label} →
+      </a>
+    )}
   </div>
   <slot />
 </section>

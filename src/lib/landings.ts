@@ -5,9 +5,12 @@ import formfitIcon from "../content/projects/assets/formfit.webp";
 import mangadIcon from "../content/projects/assets/ranobem.png";
 import ranobeIcon from "../content/projects/assets/ranobe.png";
 
-const shots = import.meta.glob<{ default: ImageMetadata }>("../assets/apps/*/*.{png,jpg,webp}", {
-  eager: true,
-});
+const shots = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/apps/*/*.{png,jpg,webp}",
+  {
+    eager: true,
+  },
+);
 const shot = (path: string) => {
   const img = shots[`../assets/apps/${path}`];
   if (!img) throw new Error(`Missing screenshot: ${path}`);
@@ -50,8 +53,14 @@ export const landings: Landing[] = [
       "Squeeze compresses videos on Android up to 80% smaller. Batch compression, HEVC, works fully offline.",
     icon: squeezeIcon,
     theme: "squeeze",
-    playUrl: "https://play.google.com/store/apps/details?id=in.atulpatare.video&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dlanding%26utm_campaign%3Dsqueeze",
-    badges: ["Up to 80% smaller", "Batch & background", "H.265 / HEVC", "100% offline"],
+    playUrl:
+      "https://play.google.com/store/apps/details?id=in.atulpatare.video&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dlanding%26utm_campaign%3Dsqueeze",
+    badges: [
+      "Up to 80% smaller",
+      "Batch & background",
+      "H.265 / HEVC",
+      "100% offline",
+    ],
     features: [
       {
         icon: "🔍",
@@ -86,16 +95,45 @@ export const landings: Landing[] = [
     ],
     shotStyle: "framed",
     shots: [
-      { src: shot("squeeze/results.png"), alt: "Results screen showing 237 MB saved", caption: "Saved 237 MB" },
-      { src: shot("squeeze/home_dark.png"), alt: "Home screen with storage card and largest videos", caption: "Largest videos first" },
-      { src: shot("squeeze/compress_top.png"), alt: "Compression presets with estimated savings", caption: "See the savings first" },
-      { src: shot("squeeze/progress.png"), alt: "Batch compression progress", caption: "Runs in the background" },
-      { src: shot("squeeze/advanced.png"), alt: "Advanced codec, resolution and frame-rate options", caption: "Advanced options" },
+      {
+        src: shot("squeeze/results.png"),
+        alt: "Results screen showing 237 MB saved",
+        caption: "Saved 237 MB",
+      },
+      {
+        src: shot("squeeze/home_dark.png"),
+        alt: "Home screen with storage card and largest videos",
+        caption: "Largest videos first",
+      },
+      {
+        src: shot("squeeze/compress_top.png"),
+        alt: "Compression presets with estimated savings",
+        caption: "See the savings first",
+      },
+      {
+        src: shot("squeeze/progress.png"),
+        alt: "Batch compression progress",
+        caption: "Runs in the background",
+      },
+      {
+        src: shot("squeeze/advanced.png"),
+        alt: "Advanced codec, resolution and frame-rate options",
+        caption: "Advanced options",
+      },
     ],
     steps: [
-      { title: "Pick your videos", body: "Or tap “Select largest” and let Squeeze choose." },
-      { title: "Choose a size", body: "A preset or an exact target. See the result before you start." },
-      { title: "Free up space", body: "Compare, then delete the originals you no longer need." },
+      {
+        title: "Pick your videos",
+        body: "Or tap “Select largest” and let Squeeze choose.",
+      },
+      {
+        title: "Choose a size",
+        body: "A preset or an exact target. See the result before you start.",
+      },
+      {
+        title: "Free up space",
+        body: "Compare, then delete the originals you no longer need.",
+      },
     ],
     faq: [
       {
@@ -121,8 +159,14 @@ export const landings: Landing[] = [
       "FormFit resizes photos and signatures to the exact KB and pixel size for SSC, UPSC, IBPS, NEET, PAN and passport forms. Offline, no ads.",
     icon: formfitIcon,
     theme: "formfit",
-    playUrl: "https://play.google.com/store/apps/details?id=in.atulpatare.compress&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dlanding%26utm_campaign%3Dformfit",
-    badges: ["Exam presets", "Signature cleaner", "English & हिन्दी", "No ads, no watermark"],
+    playUrl:
+      "https://play.google.com/store/apps/details?id=in.atulpatare.compress&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dlanding%26utm_campaign%3Dformfit",
+    badges: [
+      "Exam presets",
+      "Signature cleaner",
+      "English & हिन्दी",
+      "No ads, no watermark",
+    ],
     features: [
       {
         icon: "🎯",
@@ -157,15 +201,40 @@ export const landings: Landing[] = [
     ],
     shotStyle: "framed",
     shots: [
-      { src: shot("formfit/results_light.png"), alt: "Results: 4 photos made 98% smaller", caption: "98% smaller, ready to upload" },
-      { src: shot("formfit/sheet_light.png"), alt: "Choosing a target size or exam preset", caption: "Pick your exam" },
-      { src: shot("formfit/adv_dark.png"), alt: "Advanced width, height, KB and format controls", caption: "Advanced controls" },
-      { src: shot("formfit/hindi_light.png"), alt: "FormFit in Hindi", caption: "हिन्दी में भी" },
+      {
+        src: shot("formfit/results_light.png"),
+        alt: "Results: 4 photos made 98% smaller",
+        caption: "98% smaller, ready to upload",
+      },
+      {
+        src: shot("formfit/sheet_light.png"),
+        alt: "Choosing a target size or exam preset",
+        caption: "Pick your exam",
+      },
+      {
+        src: shot("formfit/adv_dark.png"),
+        alt: "Advanced width, height, KB and format controls",
+        caption: "Advanced controls",
+      },
+      {
+        src: shot("formfit/hindi_light.png"),
+        alt: "FormFit in Hindi",
+        caption: "हिन्दी में भी",
+      },
     ],
     steps: [
-      { title: "Add photos", body: "One or many, or share straight from Gallery or WhatsApp." },
-      { title: "Pick your form", body: "Choose an exam preset or set your own size." },
-      { title: "Save or share", body: "Tap Compress, then upload with confidence." },
+      {
+        title: "Add photos",
+        body: "One or many, or share straight from Gallery or WhatsApp.",
+      },
+      {
+        title: "Pick your form",
+        body: "Choose an exam preset or set your own size.",
+      },
+      {
+        title: "Save or share",
+        body: "Tap Compress, then upload with confidence.",
+      },
     ],
     faq: [
       {
@@ -192,7 +261,8 @@ export const landings: Landing[] = [
     icon: mangadIcon,
     theme: "mangad",
     heroShots: [2, 3],
-    playUrl: "https://play.google.com/store/apps/details?id=in.atulpatare.ranobem.pro&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dlanding%26utm_campaign%3Dranobem",
+    playUrl:
+      "https://play.google.com/store/apps/details?id=in.atulpatare.ranobem.pro&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dlanding%26utm_campaign%3Dranobem",
     badges: ["No ads", "New chapter alerts", "AniList sync", "EPUB downloads"],
     features: [
       {
@@ -258,7 +328,8 @@ export const landings: Landing[] = [
       "Ranobe is a simple, open-source light novel reader for Android with multiple sources, EPUB export and a customisable reader.",
     icon: ranobeIcon,
     theme: "ranobe",
-    playUrl: "https://play.google.com/store/apps/details?id=org.ranobe.downloader&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dlanding%26utm_campaign%3Dranobe",
+    playUrl:
+      "https://play.google.com/store/apps/details?id=org.ranobe.downloader&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dlanding%26utm_campaign%3Dranobe",
     extraLinks: [
       { title: "GitHub", url: "https://github.com/ranobe-org/ranobe" },
       { title: "Discord", url: "https://discord.gg/6CQ6u64dca" },

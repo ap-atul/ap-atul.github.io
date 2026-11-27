@@ -10,7 +10,9 @@ import { hostname, shortName, yearRange } from "@/lib/format";
 const posts = (await getPosts()).slice(0, 5);
 const projects = await getProjects();
 const pick = (key: "featured" | "latest") =>
-  projects.filter((p) => p[key] !== undefined).sort((a, b) => a[key]! - b[key]!);
+  projects
+    .filter((p) => p[key] !== undefined)
+    .sort((a, b) => a[key]! - b[key]!);
 const apps = pick("featured");
 const latest = pick("latest");
 const work = await getWork();
@@ -21,52 +23,53 @@ const work = await getWork();
   <div class="mt-5 space-y-4">
     <p>
       i make apps. the one most people know is{" "}
-      <a class="link" href="/ranobe">ranobe</a>, an open-source light novel reader for android.
+      <a class="link" href="/ranobe">
+        ranobe
+      </a>
+      , an open-source light novel reader for android.
     </p>
     <p>this site is where my apps live, plus notes on building them.</p>
   </div>
 
   <Section title="building now">
     <ul class="-my-3 divide-y divide-neutral-200 dark:divide-neutral-800">
-      {
-        latest.map((p) => (
-          <li>
-            <a href={p.href} class="group flex items-start gap-4 py-4">
-              <AppIcon src={p.icon} size={44} />
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-baseline gap-x-2">
-                  <span class="font-medium text-neutral-900 decoration-accent decoration-[1.5px] underline-offset-4 group-hover:underline dark:text-neutral-50">
-                    {shortName(p.title)}
-                  </span>
-                  <span class="text-sm text-muted">{hostname(p.href)}</span>
-                </div>
-                <p class="mt-0.5 text-[15px] text-muted">{p.description}</p>
+      {latest.map((p) => (
+        <li>
+          <a href={p.href} class="group flex items-start gap-4 py-4">
+            <AppIcon src={p.icon} size={44} />
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-baseline gap-x-2">
+                <span class="font-medium text-neutral-900 decoration-accent decoration-[1.5px] underline-offset-4 group-hover:underline dark:text-neutral-50">
+                  {shortName(p.title)}
+                </span>
+                <span class="text-sm text-muted">{hostname(p.href)}</span>
               </div>
-            </a>
-          </li>
-        ))
-      }
+              <p class="mt-0.5 text-[15px] text-muted">{p.description}</p>
+            </div>
+          </a>
+        </li>
+      ))}
     </ul>
   </Section>
 
   <Section title="apps" more={{ href: "/projects", label: "all projects" }}>
     <ul class="grid gap-x-6 gap-y-2 sm:grid-cols-2">
-      {
-        apps.map((app) => (
-          <li class="min-w-0">
-            <a
-              href={app.href}
-              class="-mx-3 flex items-center gap-3.5 rounded-xl px-3 py-2.5 transition-colors hover:bg-neutral-200/50 dark:hover:bg-neutral-900"
-            >
-              <AppIcon src={app.icon} size={40} />
-              <div class="min-w-0">
-                <div class="font-medium text-neutral-900 dark:text-neutral-100">{shortName(app.title)}</div>
-                <p class="truncate text-[15px] text-muted">{app.description}</p>
+      {apps.map((app) => (
+        <li class="min-w-0">
+          <a
+            href={app.href}
+            class="-mx-3 flex items-center gap-3.5 rounded-xl px-3 py-2.5 transition-colors hover:bg-neutral-200/50 dark:hover:bg-neutral-900"
+          >
+            <AppIcon src={app.icon} size={40} />
+            <div class="min-w-0">
+              <div class="font-medium text-neutral-900 dark:text-neutral-100">
+                {shortName(app.title)}
               </div>
-            </a>
-          </li>
-        ))
-      }
+              <p class="truncate text-[15px] text-muted">{app.description}</p>
+            </div>
+          </a>
+        </li>
+      ))}
     </ul>
   </Section>
 
@@ -76,38 +79,37 @@ const work = await getWork();
 
   <Section title="work" more={{ href: "/work", label: "more" }}>
     <ul class="-my-2.5">
-      {
-        work.map((w) => (
-          <li class="flex items-baseline justify-between gap-6 py-2.5">
-            <span>
-              <a href={w.data.url} class="text-neutral-900 dark:text-neutral-100">
-                {w.data.company}
-              </a>
-              <span class="text-muted"> · {w.data.role.toLowerCase()}</span>
-            </span>
-            <span class="shrink-0 text-sm text-muted tabular-nums">
-              {yearRange(w.data.dateStart, w.data.dateEnd)}
-            </span>
-          </li>
-        ))
-      }
+      {work.map((w) => (
+        <li class="flex items-baseline justify-between gap-6 py-2.5">
+          <span>
+            <a href={w.data.url} class="text-neutral-900 dark:text-neutral-100">
+              {w.data.company}
+            </a>
+            <span class="text-muted"> · {w.data.role.toLowerCase()}</span>
+          </span>
+          <span class="shrink-0 text-sm text-muted tabular-nums">
+            {yearRange(w.data.dateStart, w.data.dateEnd)}
+          </span>
+        </li>
+      ))}
     </ul>
   </Section>
 
   <Section title="say hi">
     <p>
       want to talk about an app, a bug, or work? email me at{" "}
-      <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>, or find me on{" "}
-      {
-        SOCIALS.slice(0, 4).map((s, i, arr) => (
-          <>
-            <a class="link" href={s.href}>
-              {s.name}
-            </a>
-            {i < arr.length - 2 ? ", " : i === arr.length - 2 ? " and " : "."}
-          </>
-        ))
-      }
+      <a class="link" href={`mailto:${SITE.email}`}>
+        {SITE.email}
+      </a>
+      , or find me on{" "}
+      {SOCIALS.slice(0, 4).map((s, i, arr) => (
+        <>
+          <a class="link" href={s.href}>
+            {s.name}
+          </a>
+          {i < arr.length - 2 ? ", " : i === arr.length - 2 ? " and " : "."}
+        </>
+      ))}
     </p>
   </Section>
 </Layout>

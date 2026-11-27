@@ -10,8 +10,10 @@ export type Policy = {
   sections: Section[];
 };
 
-const OFFLINE = "The app does not request the Internet permission, so it cannot send anything off your device.";
-const NO_TRACKING = "No analytics, no crash reporting, no tracking, no third-party SDKs, no account or login.";
+const OFFLINE =
+  "The app does not request the Internet permission, so it cannot send anything off your device.";
+const NO_TRACKING =
+  "No analytics, no crash reporting, no tracking, no third-party SDKs, no account or login.";
 const LOCAL_SETTINGS = {
   heading: "Settings & local data",
   items: [
@@ -24,7 +26,8 @@ export const policies: Policy[] = [
     slug: "squeeze",
     name: "Squeeze",
     updated: "14 November 2026",
-    intro: "Squeeze is a video compressor that shrinks the videos on your phone to free up storage.",
+    intro:
+      "Squeeze is a video compressor that shrinks the videos on your phone to free up storage.",
     summary: [
       "No personal data is collected. Your videos never leave your device.",
       "No ads. " + NO_TRACKING,

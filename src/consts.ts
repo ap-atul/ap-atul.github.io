@@ -15,7 +15,10 @@ export const NAV = [
 export const SOCIALS = [
   { name: "github", href: "https://github.com/ap-atul" },
   { name: "x", href: "https://x.com/atul_patare" },
-  { name: "linkedin", href: "https://www.linkedin.com/in/atul-patare-a768a3165" },
+  {
+    name: "linkedin",
+    href: "https://www.linkedin.com/in/atul-patare-a768a3165",
+  },
   { name: "youtube", href: "https://www.youtube.com/@ap-atul" },
   { name: "twitch", href: "https://www.twitch.tv/atultv" },
   { name: "discord", href: "https://discord.gg/VjevkBMt" },

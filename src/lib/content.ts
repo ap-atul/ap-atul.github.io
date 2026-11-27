@@ -18,7 +18,9 @@ export async function getProjects() {
   );
   return projects.map((p) => ({
     ...p.data,
-    href: p.data.links.find((l) => l.title === "website")?.url ?? p.data.links[0]?.url,
+    href:
+      p.data.links.find((l) => l.title === "website")?.url ??
+      p.data.links[0]?.url,
   }));
 }
 

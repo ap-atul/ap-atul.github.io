@@ -7,18 +7,21 @@ const posts = await getPosts();
 const years = Map.groupBy(posts, (p) => p.data.date.getFullYear());
 ---
 
-<Layout title="blog" description="notes from building android apps and web backends, plus the odd hot take.">
+<Layout
+  title="blog"
+  description="notes from building android apps and web backends, plus the odd hot take."
+>
   <h1 class="text-3xl">blog</h1>
-  <p class="mt-3">notes from building apps and backends, plus the odd hot take.</p>
+  <p class="mt-3">
+    notes from building apps and backends, plus the odd hot take.
+  </p>
 
   <div class="mt-14 space-y-12">
-    {
-      [...years].map(([year, list]) => (
-        <section class="grid gap-3 sm:grid-cols-[4rem_1fr]">
-          <h2 class="label pt-3 tabular-nums">{year}</h2>
-          <PostList posts={list} detailed noYear />
-        </section>
-      ))
-    }
+    {[...years].map(([year, list]) => (
+      <section class="grid gap-3 sm:grid-cols-[4rem_1fr]">
+        <h2 class="label pt-3 tabular-nums">{year}</h2>
+        <PostList posts={list} detailed noYear />
+      </section>
+    ))}
   </div>
 </Layout>

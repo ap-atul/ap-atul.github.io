@@ -13,24 +13,29 @@ const { posts, detailed = false, noYear = false } = Astro.props;
 ---
 
 <ul class="-my-2.5">
-  {
-    posts.map((post) => (
-      <li>
-        <a href={`/blog/${post.id}`} class="group block py-2.5">
-          <div class="flex items-baseline justify-between gap-6">
-            <span class="text-neutral-900 decoration-accent decoration-[1.5px] underline-offset-4 group-hover:underline dark:text-neutral-50">
-              {post.data.title}
-            </span>
-            <time
-              datetime={post.data.date.toISOString()}
-              class="shrink-0 text-sm text-muted tabular-nums"
-            >
-              {formatDate(post.data.date, noYear ? { year: undefined } : { day: undefined })}
-            </time>
-          </div>
-          {detailed && <p class="mt-1 line-clamp-2 pr-16 text-[15px] text-muted">{post.data.description}</p>}
-        </a>
-      </li>
-    ))
-  }
+  {posts.map((post) => (
+    <li>
+      <a href={`/blog/${post.id}`} class="group block py-2.5">
+        <div class="flex items-baseline justify-between gap-6">
+          <span class="text-neutral-900 decoration-accent decoration-[1.5px] underline-offset-4 group-hover:underline dark:text-neutral-50">
+            {post.data.title}
+          </span>
+          <time
+            datetime={post.data.date.toISOString()}
+            class="shrink-0 text-sm text-muted tabular-nums"
+          >
+            {formatDate(
+              post.data.date,
+              noYear ? { year: undefined } : { day: undefined },
+            )}
+          </time>
+        </div>
+        {detailed && (
+          <p class="mt-1 line-clamp-2 pr-16 text-[15px] text-muted">
+            {post.data.description}
+          </p>
+        )}
+      </a>
+    </li>
+  ))}
 </ul>

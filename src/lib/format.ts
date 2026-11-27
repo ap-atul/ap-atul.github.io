@@ -1,6 +1,11 @@
 export function formatDate(date: Date, opts: Intl.DateTimeFormatOptions = {}) {
   return date
-    .toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", ...opts })
+    .toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      ...opts,
+    })
     .toLowerCase();
 }
 
