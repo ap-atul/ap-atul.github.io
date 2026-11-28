@@ -1,7 +1,7 @@
 ---
 layout: "@/layouts/PageLayout.astro"
 title: "mitti"
-description: "mitti is a calm video platform for kids. every video is watched by a person first, sessions end on their own, and the creators who make the videos share what parents pay."
+description: "mitti is a curated video platform for kids. every video is watched by a person first, sessions end on their own, and the creators who make the videos share what parents pay."
 keywords: "mitti, kids video platform, creators for kids, revenue share, curated videos for kids, no ads, screen time"
 ---
 

@@ -1,5 +1,6 @@
 ---
 import AppIcon from "@/components/AppIcon.astro";
+import MittiCard from "@/components/MittiCard.astro";
 import PostList from "@/components/PostList.astro";
 import Section from "@/components/Section.astro";
 import { SITE, SOCIALS } from "@/consts";
@@ -30,6 +31,8 @@ const work = await getWork();
     </p>
     <p>this site is where my apps live, plus notes on building them.</p>
   </div>
+
+  <MittiCard />
 
   <Section title="building now">
     <ul class="-my-3 divide-y divide-neutral-200 dark:divide-neutral-800">
