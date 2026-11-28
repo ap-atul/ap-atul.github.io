@@ -1,0 +1,25 @@
+---
+/**
+ * Layout for plain markdown pages in src/pages (e.g. mitti.md).
+ * Set `layout: "@/layouts/PageLayout.astro"` in the page's frontmatter,
+ * along with `title` and `description`.
+ */
+import Layout from "@/layouts/Layout.astro";
+
+interface Props {
+  frontmatter: {
+    title: string;
+    description?: string;
+    keywords?: string;
+  };
+}
+
+const { title, description, keywords } = Astro.props.frontmatter;
+---
+
+<Layout title={title} description={description} keywords={keywords}>
+  <h1 class="text-3xl leading-tight sm:text-4xl">{title}</h1>
+  <article class="post mt-10">
+    <slot />
+  </article>
+</Layout>
