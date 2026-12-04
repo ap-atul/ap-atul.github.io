@@ -108,16 +108,12 @@
 
 /*
  * Justify post text so lines fill the column instead of leaving a ragged right edge,
- * which looks especially uneven on narrow phone screens. Hyphenation (needs <html lang>)
- * keeps justified lines from opening wide gaps between words.
+ * which looks especially uneven on narrow phone screens.
  */
 .post p,
 .post li {
   text-align: justify;
   text-wrap: wrap; /* `pretty` shortens lines on purpose, which justify then over-stretches */
-  hyphens: auto;
-  -webkit-hyphens: auto;
-  hyphenate-limit-chars: 6 3 3;
 }
 
 /* no auto quote marks on blockquotes */
