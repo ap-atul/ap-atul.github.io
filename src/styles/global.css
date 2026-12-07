@@ -107,13 +107,12 @@
 }
 
 /*
- * Justify post text so lines fill the column instead of leaving a ragged right edge,
- * which looks especially uneven on narrow phone screens.
+ * Left-aligned (ragged right) post text. Justify without hyphenation opens wide gaps
+ * between words on narrow screens; `pretty` evens out line lengths instead.
  */
 .post p,
 .post li {
-  text-align: justify;
-  text-wrap: wrap; /* `pretty` shortens lines on purpose, which justify then over-stretches */
+  text-wrap: pretty;
 }
 
 /* no auto quote marks on blockquotes */
