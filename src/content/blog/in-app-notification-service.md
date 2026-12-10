@@ -3,7 +3,7 @@ title: "building an in-app notification service: a simpler knock and novu altern
 description: "how an in-app notification service works: inbox, unread counts, live updates with sse, web push and postgres. plus knock vs novu pricing, and a lightweight self-hosted alternative"
 date: "07 Dec 2026"
 keywords: "in-app notification service, notification service, notification inbox api, in-app notifications, knock alternative, novu alternative, knock vs novu, self-hosted notification service, open source notification service, web push notifications, server-sent events, sse, postgres, redis, graphile-worker"
-tags: ["tech", "redis", "postgres", "notif"]
+tags: ["tech", "redis", "postgres", "tinypush"]
 ---
 
 You've built this before. Maybe more than once.
@@ -12,7 +12,7 @@ A `notifications` table. An unread count. A bell icon with a red dot. "Mark all 
 
 None of it is hard. All of it is tedious, and almost none of it changes from one app to the next. That's why in-app notification services like <a href="https://knock.app?utm_source=atulpatare.in&amp;utm_medium=blog&amp;utm_campaign=in-app-notification-service" target="_blank" rel="noopener">Knock</a> and <a href="https://novu.co?utm_source=atulpatare.in&amp;utm_medium=blog&amp;utm_campaign=in-app-notification-service" target="_blank" rel="noopener">Novu</a> exist. I've been learning how this works under the hood, starting from a tiny Server-Sent Events example that didn't work, and ended up wanting to build a simpler notification service: the thing I keep rebuilding, minus everything I don't need.
 
-> Heads up: I'm building a product out of this, called **notif** for now (name pending). It'll live at [github.com/atul-studios](https://github.com/atul-studios). Most of this post is how the pieces work, which is useful whether you use it or build your own.
+> Heads up: I'm building a product out of this, called **tinypush**. It lives at [tinypush.app](https://tinypush.app). Most of this post is how the pieces work, which is useful whether you use it or build your own.
 
 ## what an in-app notification service actually does
 
@@ -271,7 +271,7 @@ The bits that bite:
 
 And one nice trick once you have both channels: wait a little before sending web push. If the user reads it in the app within 30 seconds, skip the push.
 
-## so i'm building notif, a self-hosted notification service
+## so i'm building tinypush, a self-hosted notification service
 
 Everything above is what I'd want from a service, without running four services to get it. Here's the shape I'm going for:
 
@@ -284,7 +284,7 @@ POST  /v1/me/notifications/read-all
 GET   /v1/me/stream                 sse
 ```
 
-Your backend calls `notify(userId, payload)`. Notif stores it, pushes it to open tabs, falls back to web push, and tracks sent, seen and read. Your frontend gets a tiny headless client and renders it however it wants. No UI components to fight with.
+Your backend calls `notify(userId, payload)`. Tinypush stores it, pushes it to open tabs, falls back to web push, and tracks sent, seen and read. Your frontend gets a tiny headless client and renders it however it wants. No UI components to fight with.
 
 Under the hood it's what this post describes: Node to start, Postgres with graphile-worker, Redis pub/sub only once there's more than one server. The SSE gateway is the part I want to move to Rust later, since that's where memory per connection actually matters (and I'm learning Rust anyway).
 
@@ -296,9 +296,9 @@ Just as important is what it **won't** do:
 - no UI components, just a headless client
 - no multi-step orchestration
 
-Those are all real features, and Knock and Novu do them well. Notif is for when you don't need them.
+Those are all real features, and Knock and Novu do them well. Tinypush is for when you don't need them.
 
-It's early. The code will be at [github.com/atul-studios](https://github.com/atul-studios), and the first real user is the project I'm working on at my company. If you've built this yourself and hit a problem I didn't mention, I'd really like to hear it.
+It's early. You can follow along at [tinypush.app](https://tinypush.app), and the first real user is the project I'm working on at my company. If you've built this yourself and hit a problem I didn't mention, I'd really like to hear it.
 
 ## if you build your own notification system
 
