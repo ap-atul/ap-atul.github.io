@@ -117,6 +117,21 @@ const ogImage = await getImage({
               <li>{b}</li>
             ))}
           </ul>
+          {app.provs && (
+            <a
+              class="provs-badge"
+              href={`https://provs.app/p/${app.provs}?ref=badge`}
+              target="_blank"
+              title={`${app.name} on Provs`}
+            >
+              <img
+                src={`https://provs.app/badge/${app.provs}.svg`}
+                alt={`${app.name} on Provs`}
+                width="250"
+                height="54"
+              />
+            </a>
+          )}
         </div>
 
         <div class="hero-art">
@@ -495,6 +510,10 @@ const ogImage = await getImage({
     border-radius: 999px;
     border: 1px solid var(--line-strong);
     color: var(--muted);
+  }
+  .provs-badge {
+    display: inline-block;
+    margin-top: 24px;
   }
   .hero-art {
     display: flex;

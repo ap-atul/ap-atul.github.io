@@ -32,6 +32,8 @@ export type Landing = {
   theme: "squeeze" | "formfit" | "mangad" | "ranobe";
   playUrl: string;
   extraLinks?: { title: string; url: string }[];
+  /** Provs listing slug; shows the Provs badge in the hero. */
+  provs?: string;
   badges: string[];
   features: Feature[];
   /** "framed" screenshots get a CSS phone frame; "poster" ones are already store graphics. */
@@ -261,6 +263,7 @@ export const landings: Landing[] = [
     icon: mangadIcon,
     theme: "mangad",
     heroShots: [2, 3],
+    provs: "mangad",
     playUrl:
       "https://play.google.com/store/apps/details?id=in.atulpatare.ranobem.pro&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dlanding%26utm_campaign%3Dranobem",
     badges: ["No ads", "New chapter alerts", "AniList sync", "EPUB downloads"],
