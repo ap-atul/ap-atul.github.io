@@ -4,9 +4,12 @@ description: "how i planned and ran a cross-region move of a planetscale mysql d
 date: "21 Dec 2026"
 keywords: "planetscale region migration, change planetscale region, vercel function region, next.js database latency, move database to another region, preferredRegion deprecated, pscale dump restore, mysql migration, cross region latency, vercel instant rollback"
 tags: ["tech", "mysql", "nextjs", "vercel"]
+ogImage: "../../assets/blog/moving-planetscale/og.jpg"
 ---
 
 When we first set up our database on PlanetScale, there was one region to pick: `us-east-1`. PlanetScale was new, the other regions came later. Our users are on the other side of the world, so we knew from day one that the database was far away, and that one day it would have to move.
+
+![a dotted globe with a stream of data leaving the main branch in us-east-1 and crossing the horizon to main-new in the new region](../../assets/blog/moving-planetscale/globe.webp)
 
 This is how I did it: a production MySQL database, moved to a different continent, with servers, workers, crons and a Next.js site on Vercel depending on it.
 

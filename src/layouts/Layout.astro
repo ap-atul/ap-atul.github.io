@@ -12,6 +12,10 @@ interface Props {
   description?: string;
   keywords?: string;
   image?: string;
+  /** Set for a 1200x630 share card: shows as a large preview instead of a thumbnail. */
+  imageCard?: { width: number; height: number; alt: string };
+  /** Publish date, for articles. */
+  published?: Date;
   type?: "website" | "article";
 }
 
@@ -19,6 +23,8 @@ const {
   description = SITE.description,
   keywords,
   image = "/logo.webp",
+  imageCard,
+  published,
   type = "website",
 } = Astro.props;
 const title = Astro.props.title
@@ -49,12 +55,29 @@ const ogImage = new URL(image, Astro.site);
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="generator" content={Astro.generator} />
 
+    <meta property="og:site_name" content={SITE.name} />
     <meta property="og:type" content={type} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
-    <meta name="twitter:card" content="summary" />
+    {imageCard && (
+      <>
+        <meta property="og:image:width" content={String(imageCard.width)} />
+        <meta property="og:image:height" content={String(imageCard.height)} />
+        <meta property="og:image:alt" content={imageCard.alt} />
+      </>
+    )}
+    {published && (
+      <meta
+        property="article:published_time"
+        content={published.toISOString()}
+      />
+    )}
+    <meta
+      name="twitter:card"
+      content={imageCard ? "summary_large_image" : "summary"}
+    />
     <meta name="twitter:site" content="@atul_patare" />
 
     <script is:inline>

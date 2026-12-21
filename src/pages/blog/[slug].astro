@@ -21,14 +21,18 @@ interface Props {
 
 const { post, newer, older } = Astro.props;
 const { Content } = await render(post);
-const { title, description, date, tags, image, keywords } = post.data;
+const { title, description, date, tags, image, ogImage, keywords } = post.data;
 ---
 
 <Layout
   title={title}
   description={description}
   keywords={keywords}
-  image={image?.src}
+  image={(ogImage ?? image)?.src}
+  imageCard={
+    ogImage && { width: ogImage.width, height: ogImage.height, alt: title }
+  }
+  published={date}
   type="article"
 >
   <a

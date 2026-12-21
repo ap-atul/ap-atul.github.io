@@ -12,6 +12,8 @@ const blog = defineCollection({
       keywords: z.string().default(""),
       tags: z.array(z.string()).default([]),
       image: image().optional(),
+      /** Social share card, 1200x630 JPG or PNG. Falls back to `image`, then the logo. */
+      ogImage: image().optional(),
       draft: z.boolean().default(false),
     }),
 });
