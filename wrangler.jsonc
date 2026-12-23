@@ -3,7 +3,7 @@
   "name": "atulpatare-in",
   "compatibility_date": "2026-12-23",
   "routes": [
-    { "pattern": "www.atulpatare.in/*", "zone_name": "atulpatare.in" },
+    { "pattern": "www.atulpatare.in", "custom_domain": true },
     { "pattern": "atulpatare.in/*", "zone_name": "atulpatare.in" },
   ],
   "assets": {
