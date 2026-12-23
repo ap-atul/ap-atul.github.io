@@ -3,7 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://www.atulpatare.in",
+  site: "https://atulpatare.in",
   prefetch: {
     prefetchAll: true,
     defaultStrategy: "hover",
