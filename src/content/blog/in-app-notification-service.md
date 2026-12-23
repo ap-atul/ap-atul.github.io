@@ -276,24 +276,23 @@ And one nice trick once you have both channels: wait a little before sending web
 Everything above is what I'd want from a service, without running four services to get it. Here's the shape I'm going for:
 
 ```
-POST  /v1/notify                    { user_id, category, payload, metadata }
-GET   /v1/me/notifications          ?cursor=&status=unread
-GET   /v1/me/notifications/count    { unread, unseen }
-PATCH /v1/me/notifications/:id      { read: true }
-POST  /v1/me/notifications/read-all
-GET   /v1/me/stream                 sse
+POST  /v1/notifications             { userIds, category, payload, metadata, webPush }
+GET   /v1/inbox/notifications       ?cursor=&status=unread
+GET   /v1/inbox/count               { unread, unseen }
+PATCH /v1/inbox/notifications/:id   { read: true }
+POST  /v1/inbox/mark-all            { action: "read" }
+GET   /v1/inbox/stream              sse
 ```
 
-Your backend calls `notify(userId, payload)`. Tinypush stores it, pushes it to open tabs, falls back to web push, and tracks sent, seen and read. Your frontend gets a tiny headless client and renders it however it wants. No UI components to fight with.
+Your backend calls `send({ userIds, payload })`. Tinypush stores it, pushes it to open tabs, and tracks sent, seen and read. Add `webPush: true` and it goes out as web push too. Your frontend gets a tiny headless client and renders it however it wants. If you'd rather not build the UI, there's a ready-made inbox you can drop in.
 
-Under the hood it's what this post describes: Node to start, Postgres with graphile-worker, Redis pub/sub only once there's more than one server. The SSE gateway is the part I want to move to Rust later, since that's where memory per connection actually matters (and I'm learning Rust anyway).
+Under the hood it's what this post describes, minus Redis: Node to start, Postgres with graphile-worker, and Postgres `LISTEN`/`NOTIFY` to get live updates to every server. Redis pub/sub only comes in if it outgrows that. The SSE gateway is the part I want to move to Rust later, since that's where memory per connection actually matters (and I'm learning Rust anyway).
 
 Just as important is what it **won't** do:
 
 - no workflow builder
 - no template engine, the payload is your JSON
 - no email or SMS, at least not at first
-- no UI components, just a headless client
 - no multi-step orchestration
 
 Those are all real features, and Knock and Novu do them well. Tinypush is for when you don't need them.
