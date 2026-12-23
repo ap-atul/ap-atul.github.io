@@ -12,7 +12,7 @@ That one detail shaped the whole system. If a badge shows up twice, that's a fun
 
 > Heads up: the code here is simplified and names are changed. Real thresholds, reward amounts and eligibility rules stay private, otherwise this post becomes a guide to farming rewards.
 
-If you haven't read it, I wrote about [how job queues work under the hood](/blog/learning-job-queues-with-claude) before this. It helps, but you don't need it.
+If you haven't read it, I wrote about [how job queues work under the hood](/blog/learning-job-queues-with-claude/) before this. It helps, but you don't need it.
 
 ## it didn't start like this
 

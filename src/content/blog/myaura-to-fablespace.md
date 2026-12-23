@@ -20,7 +20,7 @@ While I was building it I spent a lot of time on wattpad and sites like it, look
 
 From wattpad I ended up reading manga, and from manga I found tachiyomi. I looked at it and thought, I could build one of these.
 
-So I did. First mangatain, a manga reader, which I dropped because manga pages are images and I didn't know how to handle them well. Then [ranobe](/blog/why-did-i-build-ranobe), a light novel reader, which is still alive and has a small community on discord.
+So I did. First mangatain, a manga reader, which I dropped because manga pages are images and I didn't know how to handle them well. Then [ranobe](/blog/why-did-i-build-ranobe/), a light novel reader, which is still alive and has a small community on discord.
 
 Ranobe was about reading, though. The writing idea never really went away.
 

@@ -8,7 +8,7 @@ tags: ["provs", "web", "personal"]
 
 ## the pattern
 
-If you've read my posts about [ranobe](/blog/why-did-i-build-ranobe) and [ficgems](/blog/why-i-built-ficgems), you know how I build things. I get an idea, I spend my evenings on it, I ship it, and then I find out whether anyone cares.
+If you've read my posts about [ranobe](/blog/why-did-i-build-ranobe/) and [ficgems](/blog/why-i-built-ficgems/), you know how I build things. I get an idea, I spend my evenings on it, I ship it, and then I find out whether anyone cares.
 
 Usually the answer comes late and it's not great. Ranobe downloader has made me about $5, ever. That's not really a complaint. I like building. But every time, I find out how much people want the thing *after* I've already built all of it.
 
@@ -60,7 +60,7 @@ A few bits I enjoyed:
 - **the proof score is one SQL function.** the live ranking and the frozen final ranking both read from it, so they can't drift apart.
 - **launch weeks advance on their own.** a scheduled job moves apps from scheduled to live to launched as weeks start and end. I'm on vercel's hobby plan, so it runs once a day, and voting is closed by the week's end time, not by the job, so nobody can sneak in a vote in between.
 
-And yes, Claude helped a lot, the same way I [wrote about before](/blog/learning-job-queues-with-claude): to learn, not to vibe code. I still read every line, because if I didn't I wouldn't be able to fix it at 1am.
+And yes, Claude helped a lot, the same way I [wrote about before](/blog/learning-job-queues-with-claude/): to learn, not to vibe code. I still read every line, because if I didn't I wouldn't be able to fix it at 1am.
 
 ## why this one matters to me
 

@@ -2,7 +2,7 @@
 import { NAV, SITE } from "@/consts";
 
 const path = Astro.url.pathname;
-const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
+const isActive = (href: string) => path.startsWith(href);
 ---
 
 <header class="mx-auto flex w-full max-w-2xl items-center justify-between px-5 pt-8">

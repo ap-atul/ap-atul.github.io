@@ -24,7 +24,7 @@ const work = await getWork();
   <div class="mt-5 space-y-4">
     <p>
       i make apps. the one most people know is{" "}
-      <a class="link" href="/ranobe">
+      <a class="link" href="/ranobe/">
         ranobe
       </a>
       , an open-source light novel reader for android.
@@ -55,7 +55,7 @@ const work = await getWork();
     </ul>
   </Section>
 
-  <Section title="apps" more={{ href: "/projects", label: "all projects" }}>
+  <Section title="apps" more={{ href: "/projects/", label: "all projects" }}>
     <ul class="grid gap-x-6 gap-y-2 sm:grid-cols-2">
       {apps.map((app) => (
         <li class="min-w-0">
@@ -76,11 +76,11 @@ const work = await getWork();
     </ul>
   </Section>
 
-  <Section title="writing" more={{ href: "/blog", label: "all posts" }}>
+  <Section title="writing" more={{ href: "/blog/", label: "all posts" }}>
     <PostList posts={posts} />
   </Section>
 
-  <Section title="work" more={{ href: "/work", label: "more" }}>
+  <Section title="work" more={{ href: "/work/", label: "more" }}>
     <ul class="-my-2.5">
       {work.map((w) => (
         <li class="flex items-baseline justify-between gap-6 py-2.5">

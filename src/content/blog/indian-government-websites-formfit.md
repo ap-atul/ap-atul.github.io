@@ -70,7 +70,7 @@ Some of these sites are probably fine. But "probably fine" isn't good enough for
 
 ## so i built formfit
 
-I got tired of all of it, so I built [FormFit](/formfit). It's a small Android app that does one thing: it makes your photo and signature fit whatever the form asks for.
+I got tired of all of it, so I built [FormFit](/formfit/). It's a small Android app that does one thing: it makes your photo and signature fit whatever the form asks for.
 
 What it does:
 
@@ -83,7 +83,7 @@ What it does:
 - **English and Hindi**
 - **no ads, no watermark, no login**
 
-The part I care about most: **FormFit is completely offline.** It doesn't even ask for internet permission, so it *can't* send your photos anywhere, even if it wanted to. Everything happens on your phone, and the results are saved in `Pictures/FormFit`. You can read the [privacy policy](/formfit/privacy-policy). It's short, because there's nothing to collect.
+The part I care about most: **FormFit is completely offline.** It doesn't even ask for internet permission, so it *can't* send your photos anywhere, even if it wanted to. Everything happens on your phone, and the results are saved in `Pictures/FormFit`. You can read the [privacy policy](/formfit/privacy-policy/). It's short, because there's nothing to collect.
 
 The presets use commonly published values, but exam rules do change, so always check the official notification for your exam. If it's different, just set a custom size.
 

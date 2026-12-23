@@ -8,7 +8,7 @@ tags: ["ficgems", "web", "personal"]
 
 ## where i'm coming from
 
-If you read my [ranobe post](/blog/why-did-i-build-ranobe), you already know my history. I've been scraping stories for years. Ranobe pulls light novel chapters off other sites and shows them inside my app. That's what I know how to build, and I've been doing it on android for a long time.
+If you read my [ranobe post](/blog/why-did-i-build-ranobe/), you already know my history. I've been scraping stories for years. Ranobe pulls light novel chapters off other sites and shows them inside my app. That's what I know how to build, and I've been doing it on android for a long time.
 
 ## the thing about scraping
 

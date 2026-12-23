@@ -7,9 +7,9 @@ export const SITE = {
 };
 
 export const NAV = [
-  { name: "blog", href: "/blog" },
-  { name: "projects", href: "/projects" },
-  { name: "work", href: "/work" },
+  { name: "blog", href: "/blog/" },
+  { name: "projects", href: "/projects/" },
+  { name: "work", href: "/work/" },
 ];
 
 export const SOCIALS = [

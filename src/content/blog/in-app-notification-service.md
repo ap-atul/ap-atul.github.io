@@ -192,7 +192,7 @@ WHERE tenant_id = $1 AND user_id = $2 AND read_at IS NULL
 
 ## the dual write problem
 
-Saving a notification and queueing its delivery are two writes. If the insert succeeds and the queue call fails, the notification is stored but never pushed. I wrote about this exact problem in my [achievement system post](/blog/achievement-system-with-bullmq), where the fix was an outbox.
+Saving a notification and queueing its delivery are two writes. If the insert succeeds and the queue call fails, the notification is stored but never pushed. I wrote about this exact problem in my [achievement system post](/blog/achievement-system-with-bullmq/), where the fix was an outbox.
 
 With Postgres there's a neater option. [graphile-worker](https://github.com/graphile/worker) is a job queue that lives *in* Postgres. It uses `SKIP LOCKED` to hand each job to one worker and `LISTEN`/`NOTIFY` to wake workers up as jobs come in. Since jobs are rows, adding one can be part of the same transaction:
 

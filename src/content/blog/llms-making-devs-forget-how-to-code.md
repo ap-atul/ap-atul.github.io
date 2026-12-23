@@ -43,20 +43,20 @@ There's a feeling you get when you're stuck on a bug for two days and you finall
 
 When the model fixes it in ten seconds, that feeling isn't there. The bug is gone, the ticket is closed, and you feel... nothing. Maybe a little guilty. Shipping a feature you didn't really write feels like cheating, like copying homework. It works, but you know it isn't really yours.
 
-That's why I enjoyed [building myq](/blog/learning-job-queues-with-claude) so much. Claude helped me understand how job queues work, but I wrote the code myself. It's a tiny project and BullMQ is obviously better, but I'm prouder of it than of most of the generated code I've shipped.
+That's why I enjoyed [building myq](/blog/learning-job-queues-with-claude/) so much. Claude helped me understand how job queues work, but I wrote the code myself. It's a tiny project and BullMQ is obviously better, but I'm prouder of it than of most of the generated code I've shipped.
 
 ## juniors have it worse
 
 If you learned to code before LLMs, you at least built the muscle once. It's weak now, but it's there, and it comes back if you train it.
 
-Someone starting out today might never build it. They can ship features from day one, which looks great, but they never sat with a problem long enough to really understand it. That shows up later, when the model gets something subtly wrong and they can't tell. It also makes their PRs [much harder to review](/blog/code-review-got-harder-with-llms).
+Someone starting out today might never build it. They can ship features from day one, which looks great, but they never sat with a problem long enough to really understand it. That shows up later, when the model gets something subtly wrong and they can't tell. It also makes their PRs [much harder to review](/blog/code-review-got-harder-with-llms/).
 
 ## what i'm trying
 
 I'm not going to stop using LLMs, that ship has sailed. But I'm trying to use them in a way that keeps me sharp:
 
 - **write first, ask later.** Try it myself before opening the chat, even if my first attempt is bad.
-- **use it as a tutor, not a ghostwriter.** Ask "how does this work?" instead of "write this for me". That's how [I learned job queues](/blog/learning-job-queues-with-claude).
+- **use it as a tutor, not a ghostwriter.** Ask "how does this work?" instead of "write this for me". That's how [I learned job queues](/blog/learning-job-queues-with-claude/).
 - **type it, don't paste it.** If I use an answer, I retype it. It's slower, and that's the point: I actually read every line.
 - **turn off autocomplete on side projects.** Work can be fast. Side projects are where I practice.
 - **read the errors.** Actually read them, before pasting them anywhere.

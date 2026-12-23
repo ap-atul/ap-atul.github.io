@@ -6,7 +6,7 @@ keywords: "ao3 alternatives, sites like ao3, fanfiction sites, ao3 down where to
 tags: ["ao3", "fanfiction", "reading"]
 ---
 
-> This is part two of a three-part series. Part one covers [what happened to AO3](/blog/ao3-down-what-happened).
+> This is part two of a three-part series. Part one covers [what happened to AO3](/blog/ao3-down-what-happened/).
 
 AO3 is offline after a security incident, and while its content is safe, you probably still want something to read tonight. No single site replaces AO3. Its tagging system, the lack of ads and the "don't like, don't read" philosophy are genuinely unique. But a mix of the sites below will get you through.
 
@@ -106,4 +106,4 @@ A note on etiquette: these files are people's creative work. Download what you n
 
 For most people, the practical setup is **FFN for discovery, Tumblr to follow your favourite authors, and the r/AO3 megathreads for specific fics**. Then go back to AO3 when it returns. It will, and your bookmarks will be waiting.
 
-In part three I'll cover [what to read while you wait and how to back up your library](/blog/what-to-read-while-ao3-is-down) so an outage never leaves you empty-handed again.
+In part three I'll cover [what to read while you wait and how to back up your library](/blog/what-to-read-while-ao3-is-down/) so an outage never leaves you empty-handed again.

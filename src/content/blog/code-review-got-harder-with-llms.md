@@ -32,7 +32,7 @@ The bugs I worry about aren't syntax errors, those get caught anyway. They're th
 - an `if` that handles the happy path and quietly ignores everything else
 - a query that works on 100 rows and falls over on 10 million
 
-I wrote about [an achievement system that pays real money](/blog/achievement-system-with-bullmq), where a job running twice means paying someone twice. An LLM will happily add a retry there, because retries look like good engineering. Spotting why that's dangerous needs someone who understands the whole system, not just the diff.
+I wrote about [an achievement system that pays real money](/blog/achievement-system-with-bullmq/), where a job running twice means paying someone twice. An LLM will happily add a retry there, because retries look like good engineering. Spotting why that's dangerous needs someone who understands the whole system, not just the diff.
 
 ## the author can't answer questions
 
@@ -62,8 +62,8 @@ I'm not saying don't use LLMs. I use Claude every day. But a few rules would mak
 - **reviewers should ask "walk me through this"** more often, and it's fine to block a PR the author can't explain.
 - **an LLM reviewer is a good first pass**, it catches typos and obvious stuff. It doesn't replace someone who knows why the system works the way it does.
 
-The best use of LLMs I've found is the opposite of "write it for me". When I wanted to understand job queues, I used Claude to [learn how bullmq works under the hood](/blog/learning-job-queues-with-claude) and then wrote my own. That kind of use makes you a better reviewer, not a worse one.
+The best use of LLMs I've found is the opposite of "write it for me". When I wanted to understand job queues, I used Claude to [learn how bullmq works under the hood](/blog/learning-job-queues-with-claude/) and then wrote my own. That kind of use makes you a better reviewer, not a worse one.
 
-I also wrote about the other side of this: [what happens to us when we stop writing code ourselves](/blog/llms-making-devs-forget-how-to-code).
+I also wrote about the other side of this: [what happens to us when we stop writing code ourselves](/blog/llms-making-devs-forget-how-to-code/).
 
 Writing code got cheap. Understanding it didn't. Somebody has to do that part, and right now it's mostly the reviewer.

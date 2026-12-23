@@ -36,7 +36,7 @@ const { title, description, date, tags, image, ogImage, keywords } = post.data;
   type="article"
 >
   <a
-    href="/blog"
+    href="/blog/"
     class="label transition-colors hover:text-neutral-900 dark:hover:text-neutral-100"
   >
     ← blog
@@ -77,7 +77,7 @@ const { title, description, date, tags, image, ogImage, keywords } = post.data;
   {(newer || older) && (
     <nav class="mt-16 grid gap-6 border-t border-neutral-200 pt-6 text-sm sm:grid-cols-2 dark:border-neutral-800">
       {older ? (
-        <a href={`/blog/${older.id}`} class="group">
+        <a href={`/blog/${older.id}/`} class="group">
           <div class="label">← older</div>
           <div class="mt-1 text-neutral-900 group-hover:underline dark:text-neutral-100">
             {older.data.title}
@@ -87,7 +87,7 @@ const { title, description, date, tags, image, ogImage, keywords } = post.data;
         <span />
       )}
       {newer && (
-        <a href={`/blog/${newer.id}`} class="group sm:text-right">
+        <a href={`/blog/${newer.id}/`} class="group sm:text-right">
           <div class="label">newer →</div>
           <div class="mt-1 text-neutral-900 group-hover:underline dark:text-neutral-100">
             {newer.data.title}

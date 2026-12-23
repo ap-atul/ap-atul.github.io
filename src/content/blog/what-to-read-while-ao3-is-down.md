@@ -6,7 +6,7 @@ keywords: "what to read ao3 down, ao3 backup epub, download fanfic, web novels, 
 tags: ["ao3", "fanfiction", "reading", "web novels"]
 ---
 
-> This is part three of a three-part series. See [what happened to AO3](/blog/ao3-down-what-happened) and [the best AO3 alternatives](/blog/ao3-alternatives).
+> This is part three of a three-part series. See [what happened to AO3](/blog/ao3-down-what-happened/) and [the best AO3 alternatives](/blog/ao3-alternatives/).
 
 If AO3 was your nightly reading habit, the outage leaves a real hole. This post has two goals: give you good things to read **right now**, and help you set things up so that next time a site goes down, your favourite stories are already on your device.
 

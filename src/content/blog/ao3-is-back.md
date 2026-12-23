@@ -6,7 +6,7 @@ keywords: "ao3 back, is ao3 back up, ao3 back online, ao3 outage over, ao3 draft
 tags: ["ao3", "fanfiction", "reading"]
 ---
 
-> **Note:** This post reflects what was publicly known as of 27 November 2026. For the latest, check the official [OTW status page](https://www.otwstatus.org/). This is a follow-up to my three-part series: [what happened](/blog/ao3-down-what-happened), [the best alternatives](/blog/ao3-alternatives) and [what to read while it's down](/blog/what-to-read-while-ao3-is-down).
+> **Note:** This post reflects what was publicly known as of 27 November 2026. For the latest, check the official [OTW status page](https://www.otwstatus.org/). This is a follow-up to my three-part series: [what happened](/blog/ao3-down-what-happened/), [the best alternatives](/blog/ao3-alternatives/) and [what to read while it's down](/blog/what-to-read-while-ao3-is-down/).
 
 AO3 is back. After going dark on 29 October, [Archive of Our Own](https://archiveofourown.org) came back online on **Sunday 15 November 2026 at 08:00 UTC**, which is midnight Pacific time. That's 17 days offline, right at the short end of the OTW's "two to four weeks" estimate.
 
@@ -92,7 +92,7 @@ What I'd do today:
 
 ## your library, now that downloads are limited
 
-In my [last post](/blog/what-to-read-while-ao3-is-down) I said to back up your favourite fics as EPUBs. Right now AO3 only gives you HTML. That's still a perfectly good backup, because HTML is just text, and any browser can open it.
+In my [last post](/blog/what-to-read-while-ao3-is-down/) I said to back up your favourite fics as EPUBs. Right now AO3 only gives you HTML. That's still a perfectly good backup, because HTML is just text, and any browser can open it.
 
 If you want EPUBs for your e-reader, download the HTML now and convert it later with [Calibre](https://calibre-ebook.com/). Or wait until AO3 switches EPUB downloads back on, then grab the ones you care about.
 
@@ -100,7 +100,7 @@ The lesson of the last month hasn't changed, though: **if a story matters to you
 
 ## should you go back to the alternatives?
 
-You don't have to choose. If you found a writer you love on [one of the alternatives](/blog/ao3-alternatives), like Wattpad, Tumblr, Dreamwidth or Royal Road, keep following them. A lot of writers will keep cross-posting after this, and that's a good thing. One home for 19 million works is a single point of failure, as we just learned.
+You don't have to choose. If you found a writer you love on [one of the alternatives](/blog/ao3-alternatives/), like Wattpad, Tumblr, Dreamwidth or Royal Road, keep following them. A lot of writers will keep cross-posting after this, and that's a good thing. One home for 19 million works is a single point of failure, as we just learned.
 
 But AO3 is still AO3. The tags, no ads, the comments, the kudos. It's good to have it back.
 

@@ -6,7 +6,7 @@ keywords: "product hunt alternative, provs, provs.app, where to launch my app, l
 tags: ["provs", "web", "personal"]
 ---
 
-I already wrote about [why I built provs](/blog/why-i-built-provs). That post was about the ranking: proof instead of upvotes. This one answers the question I get most when I show it to people:
+I already wrote about [why I built provs](/blog/why-i-built-provs/). That post was about the ranking: proof instead of upvotes. This one answers the question I get most when I show it to people:
 
 > "there are already like twenty product hunt alternatives. why build another one?"
 
@@ -99,7 +99,7 @@ Because I don't think it is the same thing.
 
 Most launch platforms are built around **the launch**. Provs is built around **what's left after the launch**: a page your customers can land on, a list of people who raised their hand, and an honest signal about whether they'd pay.
 
-I built it for myself first. After [ranobe](/blog/why-did-i-build-ranobe) made me about $5 and [ficgems](/blog/why-i-built-ficgems) taught me how hard it is to read early interest, I wanted somewhere I could put an idea up, share one link, and see real demand in a week. My own apps, [FableSpace](/blog/myaura-to-fablespace) and MangaD, are launching on it next week.
+I built it for myself first. After [ranobe](/blog/why-did-i-build-ranobe/) made me about $5 and [ficgems](/blog/why-i-built-ficgems/) taught me how hard it is to read early interest, I wanted somewhere I could put an idea up, share one link, and see real demand in a week. My own apps, [FableSpace](/blog/myaura-to-fablespace/) and MangaD, are launching on it next week.
 
 ## launch your app
 

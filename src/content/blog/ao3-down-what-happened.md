@@ -6,7 +6,7 @@ keywords: "ao3 down, archive of our own outage, ao3 security incident, otw statu
 tags: ["ao3", "fanfiction", "reading"]
 ---
 
-> **Update:** AO3 came back online on 15 November 2026. See [ao3 is back: what changed and what you should do now](/blog/ao3-is-back).
+> **Update:** AO3 came back online on 15 November 2026. See [ao3 is back: what changed and what you should do now](/blog/ao3-is-back/).
 
 > **Note:** This post reflects what was publicly known as of 13 November 2026. Things are moving, so always check the official [OTW status page](https://www.otwstatus.org/) for the latest.
 
@@ -88,7 +88,7 @@ AO3 is also run largely by volunteers on a non-profit budget, at a scale that wo
 
 The community response has been the best part of a bad situation. The r/AO3 subreddit set up megathreads for sharing downloaded copies, writers started posting new chapters on Tumblr, and readers built shared Google Drive libraries like the "Fanfic Emergency Fund". One writer quoted by Yahoo summed up the mood: *"The horrors may persist, but so do we."*
 
-In the next two posts I'll cover [the best alternatives to AO3](/blog/ao3-alternatives) while it's down, and [what to read and how to keep your library safe](/blog/what-to-read-while-ao3-is-down) so this never catches you off guard again.
+In the next two posts I'll cover [the best alternatives to AO3](/blog/ao3-alternatives/) while it's down, and [what to read and how to keep your library safe](/blog/what-to-read-while-ao3-is-down/) so this never catches you off guard again.
 
 ## sources
 

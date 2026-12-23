@@ -22,7 +22,7 @@ export function getStaticPaths() {
 }
 
 const { app } = Astro.props as { app: Landing };
-const privacyUrl = `/${app.slug}/privacy-policy`;
+const privacyUrl = `/${app.slug}/privacy-policy/`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const title = `${app.name}: ${app.tagline}`;
 const [front, back] = (app.heroShots ?? [0, 1]).map((i) => app.shots[i]);
@@ -64,7 +64,7 @@ const ogImage = await getImage({
     <div class="bg-motif" aria-hidden="true"></div>
 
     <header class="nav wrap">
-      <a class="brand" href={`/${app.slug}`}>
+      <a class="brand" href={`/${app.slug}/`}>
         <Image
           src={app.icon}
           alt=""
@@ -324,7 +324,7 @@ const ogImage = await getImage({
       </span>
       <nav>
         <a href={privacyUrl}>Privacy policy</a>
-        <a href="/projects">More apps</a>
+        <a href="/projects/">More apps</a>
       </nav>
     </footer>
   </body>
