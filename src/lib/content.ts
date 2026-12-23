@@ -8,10 +8,11 @@ export async function getPosts() {
 
 export async function getProjects() {
   const projects = await getCollection("projects", ({ data }) => !data.draft);
-  // "building now" projects first (by their `latest` position), then newest first.
+  // The highlighted project, then "building now" (by `latest` position), then newest first.
   const rank = (p: (typeof projects)[number]) => p.data.latest ?? Infinity;
   projects.sort(
     (a, b) =>
+      Number(b.data.highlight) - Number(a.data.highlight) ||
       rank(a) - rank(b) ||
       b.data.date.valueOf() - a.data.date.valueOf() ||
       a.data.title.localeCompare(b.data.title),

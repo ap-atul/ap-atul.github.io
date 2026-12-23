@@ -4,6 +4,7 @@
   "compatibility_date": "2026-12-23",
   "routes": [
     { "pattern": "www.atulpatare.in/*", "zone_name": "atulpatare.in" },
+    { "pattern": "atulpatare.in/*", "zone_name": "atulpatare.in" },
   ],
   "assets": {
     "directory": "./dist",

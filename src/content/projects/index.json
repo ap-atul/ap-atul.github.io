@@ -1,5 +1,39 @@
 [
   {
+    "slug": "tinypush",
+    "title": "tinypush",
+    "description": "A notification inbox for your app, live in every open tab. Web push included. Open source, hosted or self-hosted.",
+    "draft": false,
+    "highlight": true,
+    "icon": "./assets/tinypush.png",
+    "date": "2026-12-08",
+    "links": [
+      {
+        "title": "website",
+        "url": "https://tinypush.app/?utm_source=atulpatare.in&utm_medium=projects&utm_campaign=portfolio"
+      },
+      {
+        "title": "github",
+        "url": "https://github.com/tinypushapp/tinypush"
+      }
+    ]
+  },
+  {
+    "slug": "provs",
+    "title": "Provs",
+    "description": "Launch your app and prove people want it. Every app gets a page with a waitlist, ranked by real demand, not upvotes.",
+    "draft": false,
+    "icon": "./assets/provs.webp",
+    "date": "2026-12-08",
+    "links": [
+      {
+        "title": "website",
+        "url": "https://provs.app/?utm_source=atulpatare.in&utm_medium=projects&utm_campaign=portfolio"
+      }
+    ],
+    "latest": 1
+  },
+  {
     "slug": "ficgems",
     "title": "FicGems",
     "description": "A directory and tracker for web fiction on Royal Road and Wattpad. It hosts no chapters and sends you to the source to read.",
@@ -12,7 +46,7 @@
         "url": "https://ficgems.com/?utm_source=atulpatare.in&utm_medium=projects&utm_campaign=portfolio"
       }
     ],
-    "latest": 3
+    "latest": 4
   },
   {
     "slug": "fablespace",
@@ -27,7 +61,7 @@
         "url": "https://fablespace.space/?utm_source=atulpatare.in&utm_medium=projects&utm_campaign=portfolio"
       }
     ],
-    "latest": 2
+    "latest": 3
   },
   {
     "slug": "pottery-circle",
@@ -139,7 +173,7 @@
         "url": "https://play.google.com/store/apps/details?id=in.atulpatare.kiri&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dprojects%26utm_campaign%3Dportfolio"
       }
     ],
-    "latest": 1
+    "latest": 2
   },
   {
     "slug": "cleanswipe",

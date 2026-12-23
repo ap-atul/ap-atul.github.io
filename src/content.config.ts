@@ -38,6 +38,8 @@ const projects = defineCollection({
       title: z.string(),
       description: z.string(),
       draft: z.boolean().default(false),
+      /** Has its own card at the top of the home page, and goes first on /projects/. */
+      highlight: z.boolean().default(false),
       /** Position on the home page; leave out to hide it there. */
       featured: z.number().optional(),
       /** Position in the home page's "building now" section. */
