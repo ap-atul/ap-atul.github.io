@@ -4,7 +4,6 @@
     "title": "tinypush",
     "description": "A notification inbox for your app, live in every open tab. Web push included. Open source, hosted or self-hosted.",
     "draft": false,
-    "highlight": true,
     "icon": "./assets/tinypush.png",
     "date": "2026-12-08",
     "links": [
@@ -16,7 +15,8 @@
         "title": "github",
         "url": "https://github.com/tinypushapp/tinypush"
       }
-    ]
+    ],
+    "order": 1
   },
   {
     "slug": "provs",
@@ -31,7 +31,8 @@
         "url": "https://provs.app/?utm_source=atulpatare.in&utm_medium=projects&utm_campaign=portfolio"
       }
     ],
-    "latest": 1
+    "latest": 2,
+    "order": 3
   },
   {
     "slug": "ficgems",
@@ -61,7 +62,8 @@
         "url": "https://fablespace.space/?utm_source=atulpatare.in&utm_medium=projects&utm_campaign=portfolio"
       }
     ],
-    "latest": 3
+    "latest": 1,
+    "order": 2
   },
   {
     "slug": "pottery-circle",
@@ -87,28 +89,6 @@
     "featured": 3
   },
   {
-    "slug": "puzzle-arcade",
-    "title": "Puzzle Arcade",
-    "description": "A collection of small puzzle games.",
-    "draft": false,
-    "icon": "./assets/arcade.png",
-    "date": "2026-11-01",
-    "links": [
-      {
-        "title": "website",
-        "url": "https://arcade.atulpatare.in"
-      },
-      {
-        "title": "privacy policy",
-        "url": "https://arcade.atulpatare.in/privacy-policy"
-      },
-      {
-        "title": "play store",
-        "url": "https://play.google.com/store/apps/details?id=in.atulpatare.puzzlearcade&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dprojects%26utm_campaign%3Dportfolio"
-      }
-    ]
-  },
-  {
     "slug": "largo",
     "title": "Largo",
     "description": "A simple, big-button Android launcher for senior citizens.",
@@ -127,28 +107,6 @@
       {
         "title": "play store",
         "url": "https://play.google.com/store/apps/details?id=in.atulpatare.largo&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dprojects%26utm_campaign%3Dportfolio"
-      }
-    ]
-  },
-  {
-    "slug": "nimi",
-    "title": "Nimi",
-    "description": "An Android alarm clock with a twist.",
-    "draft": false,
-    "icon": "./assets/nimi.png",
-    "date": "2026-11-01",
-    "links": [
-      {
-        "title": "website",
-        "url": "https://nimi.atulpatare.in"
-      },
-      {
-        "title": "privacy policy",
-        "url": "https://nimi.atulpatare.in/privacy-policy"
-      },
-      {
-        "title": "play store",
-        "url": "https://play.google.com/store/apps/details?id=in.atulpatare.nimi&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dprojects%26utm_campaign%3Dportfolio"
       }
     ]
   },
@@ -173,7 +131,8 @@
         "url": "https://play.google.com/store/apps/details?id=in.atulpatare.kiri&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dprojects%26utm_campaign%3Dportfolio"
       }
     ],
-    "latest": 2
+    "latest": 3,
+    "order": 4
   },
   {
     "slug": "cleanswipe",
@@ -258,11 +217,12 @@
         "url": "https://atulpatare.in/ranobem/privacy-policy/"
       },
       {
-        "title": "play store",
-        "url": "https://play.google.com/store/apps/details?id=in.atulpatare.ranobem.pro&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dprojects%26utm_campaign%3Dportfolio"
+        "title": "github",
+        "url": "https://github.com/ranobe-org/ranobem"
       }
     ],
-    "featured": 1
+    "featured": 1,
+    "order": 6
   },
   {
     "slug": "music-player-lite",
@@ -280,7 +240,8 @@
         "title": "play-store",
         "url": "https://play.google.com/store/apps/details?id=com.atul.musicplayer&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dprojects%26utm_campaign%3Dportfolio"
       }
-    ]
+    ],
+    "order": 7
   },
   {
     "slug": "ranobe",
@@ -311,6 +272,7 @@
         "url": "https://play.google.com/store/apps/details?id=org.ranobe.downloader&referrer=utm_source%3Datulpatare.in%26utm_medium%3Dprojects%26utm_campaign%3Dportfolio"
       }
     ],
-    "featured": 2
+    "featured": 2,
+    "order": 5
   }
 ]
