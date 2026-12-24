@@ -29,6 +29,11 @@ export function linkLabel(title: string) {
   return title.replace(/-/g, " ");
 }
 
+/** 12975 -> "12.9k". Rounds down, so it never overstates. */
+export function compact(n: number) {
+  return n < 1000 ? `${n}` : `${Math.floor(n / 100) / 10}k`;
+}
+
 /** "https://kiri.atulpatare.in/x" -> "kiri.atulpatare.in" */
 export function hostname(url?: string) {
   return url ? new URL(url).hostname.replace(/^www\./, "") : "";

@@ -1,0 +1,21 @@
+---
+/** A project's links, for a card whose title link covers the whole card. */
+import { linkLabel } from "@/lib/format";
+
+interface Props {
+  links: { title: string; url: string }[];
+  class?: string;
+}
+const { links, class: className } = Astro.props;
+---
+
+<div class:list={["flex flex-wrap gap-x-4 gap-y-1 text-sm", className]}>
+  {links.map((l) => (
+    <a
+      href={l.url}
+      class="relative z-10 text-muted transition-colors hover:text-neutral-900 hover:underline dark:hover:text-neutral-100"
+    >
+      {linkLabel(l.title)}
+    </a>
+  ))}
+</div>

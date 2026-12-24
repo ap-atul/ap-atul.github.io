@@ -38,7 +38,9 @@ const projects = defineCollection({
       title: z.string(),
       description: z.string(),
       draft: z.boolean().default(false),
-      /** Position on /projects/; the rest follow, newest first. */
+      /** Section on /projects/: most used, new, or the small android apps panel. */
+      group: z.enum(["popular", "new", "small"]),
+      /** Position within its group; the rest follow, newest first. */
       order: z.number().optional(),
       /** Position on the home page; leave out to hide it there. */
       featured: z.number().optional(),

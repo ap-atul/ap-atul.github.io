@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "deploy": "npm run build && wrangler deploy",
     "astro": "astro",
+    "stats": "node scripts/stats.mjs",
     "format": "prettier --write ."
   },
   "dependencies": {

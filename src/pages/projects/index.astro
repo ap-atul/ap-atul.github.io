@@ -1,47 +1,154 @@
 ---
 import AppIcon from "@/components/AppIcon.astro";
+import ProjectLinks from "@/components/ProjectLinks.astro";
+import Section from "@/components/Section.astro";
 import Layout from "@/layouts/Layout.astro";
-import { getProjects } from "@/lib/content";
-import { linkLabel } from "@/lib/format";
+import { getProjects, type Stats } from "@/lib/content";
+import { compact, hostname, shortName } from "@/lib/format";
 
 const projects = await getProjects();
+const inGroup = (group: (typeof projects)[number]["group"]) =>
+  projects.filter((p) => p.group === group);
+const popular = inGroup("popular");
+const fresh = inGroup("new");
+const small = inGroup("small");
+
+const total = (key: "stars" | "downloads" | "installs") =>
+  projects.reduce((sum, p) => sum + (p.stats[key] ?? 0), 0);
+const totals = [
+  { value: compact(total("stars")), label: "github stars" },
+  { value: compact(total("downloads")), label: "github downloads" },
+  { value: `${compact(total("installs"))}+`, label: "google play installs" },
+];
+
+/** The four most telling stats a project has. */
+const bigStats = (s: Stats) =>
+  [
+    s.stars && { value: compact(s.stars), label: "github stars" },
+    s.downloads && { value: compact(s.downloads), label: "github downloads" },
+    s.installs && { value: `${compact(s.installs)}+`, label: "play installs" },
+    s.rating && { value: `${s.rating}/5`, label: "play rating" },
+    s.releases && { value: compact(s.releases), label: "releases" },
+    s.forks && { value: compact(s.forks), label: "forks" },
+  ]
+    .filter((x) => !!x)
+    .slice(0, 4);
+
+/** One short stat for a small card, once the number says something. */
+const smallStat = ({ installs = 0, downloads = 0 }: Stats) =>
+  installs >= 100
+    ? `${compact(installs)}+ installs`
+    : downloads >= 100
+      ? `${compact(downloads)} downloads`
+      : undefined;
+
+const card =
+  "relative rounded-2xl border border-neutral-200 bg-white p-5 transition-colors hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-600";
+/** Makes the title's link cover its whole card. */
+const cover = "after:absolute after:inset-0 after:rounded-2xl";
 ---
 
 <Layout
   title="projects"
-  description="android apps and games built by atul patare, most of them free on google play."
+  description="apps, games and web projects built by atul patare, with their github stars and downloads."
 >
   <h1 class="text-3xl">projects</h1>
-  <p class="mt-3">
-    apps and games i've built and still look after. most are free on google
-    play.
-  </p>
+  <p class="mt-3">apps and games i've built and still look after.</p>
 
-  <ul class="mt-12 divide-y divide-neutral-200 dark:divide-neutral-800">
-    {projects.map((p) => (
-      <li class="flex gap-4 py-5 first:pt-0">
-        <a href={p.href} tabindex="-1" aria-hidden="true" class="shrink-0">
-          <AppIcon src={p.icon} size={48} />
-        </a>
-        <div class="min-w-0">
-          <h2 class="text-[17px]">
-            <a href={p.href} class="hover:underline">
-              {p.title}
-            </a>
-          </h2>
-          <p class="mt-0.5 text-[15px]">{p.description}</p>
-          <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-            {p.links.map((l) => (
-              <a
-                href={l.url}
-                class="text-muted transition-colors hover:text-neutral-900 dark:hover:text-neutral-100"
-              >
-                {linkLabel(l.title)}
-              </a>
-            ))}
-          </div>
-        </div>
-      </li>
+  <dl class="mt-8 grid grid-cols-3 gap-4">
+    {totals.map((t) => (
+      <div class="flex flex-col-reverse justify-end">
+        <dt class="text-sm leading-snug text-muted">{t.label}</dt>
+        <dd class="text-2xl font-bold tracking-tight text-neutral-900 tabular-nums sm:text-3xl dark:text-neutral-50">
+          {t.value}
+        </dd>
+      </div>
     ))}
-  </ul>
+  </dl>
+
+  <Section title="most used">
+    <ul class="grid gap-4 sm:grid-cols-2">
+      {popular.map((p) => (
+        <li class="relative flex flex-col rounded-2xl border border-orange-900/10 bg-gradient-to-br from-orange-50 via-amber-50/70 to-stone-100 p-5 transition-colors hover:border-orange-900/30 dark:border-orange-200/10 dark:from-orange-950/50 dark:via-stone-900 dark:to-neutral-900 dark:hover:border-orange-200/30">
+          <div class="flex items-center gap-3.5">
+            <AppIcon src={p.icon} size={52} />
+            <h3 class="text-xl leading-tight">
+              <a href={p.href} class={cover}>
+                {shortName(p.title)}
+              </a>
+            </h3>
+          </div>
+          <p class="mt-3 text-[15px]">{p.description}</p>
+          <dl class="mt-5 mb-5 grid grid-cols-2 gap-x-4 gap-y-3">
+            {bigStats(p.stats).map((s) => (
+              <div class="flex flex-col-reverse justify-end">
+                <dt class="text-sm text-muted">{s.label}</dt>
+                <dd class="text-2xl leading-tight font-bold text-neutral-900 tabular-nums dark:text-neutral-50">
+                  {s.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <ProjectLinks links={p.links} class="mt-auto" />
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section title="new">
+    <ul class="grid gap-4 sm:grid-cols-2">
+      {fresh.map((p, i) => (
+        <li
+          class:list={[
+            card,
+            "flex flex-col",
+            i === 0 && fresh.length % 2 === 1 && "sm:col-span-2",
+          ]}
+        >
+          <div class="flex items-center gap-3.5">
+            <AppIcon src={p.icon} size={44} />
+            <div class="min-w-0">
+              <h3 class="text-lg leading-tight">
+                <a href={p.href} class={cover}>
+                  {shortName(p.title)}
+                </a>
+              </h3>
+              <div class="truncate text-sm text-muted">{hostname(p.href)}</div>
+            </div>
+          </div>
+          <p class="mt-3 mb-4 text-[15px]">{p.description}</p>
+          <div class="mt-auto flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm">
+            {smallStat(p.stats) && (
+              <span class="font-medium text-neutral-900 dark:text-neutral-100">
+                {smallStat(p.stats)}
+              </span>
+            )}
+            <ProjectLinks links={p.links} />
+          </div>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section title="small android apps">
+    <ul class="grid gap-px overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-200 sm:grid-cols-2 dark:border-neutral-800 dark:bg-neutral-800">
+      {small.map((p) => (
+        <li class="relative flex gap-3.5 bg-white p-4 transition-colors hover:bg-stone-50 dark:bg-neutral-900 dark:hover:bg-neutral-800/60">
+          <AppIcon src={p.icon} size={40} />
+          <div class="flex min-w-0 flex-1 flex-col">
+            <h3 class="text-base leading-tight">
+              <a href={p.href} class="after:absolute after:inset-0">
+                {shortName(p.title)}
+              </a>
+            </h3>
+            {smallStat(p.stats) && (
+              <div class="text-sm text-muted">{smallStat(p.stats)}</div>
+            )}
+            <p class="mt-1 mb-2 text-sm leading-normal">{p.description}</p>
+            <ProjectLinks links={p.links} class="mt-auto" />
+          </div>
+        </li>
+      ))}
+    </ul>
+  </Section>
 </Layout>

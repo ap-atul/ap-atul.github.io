@@ -1,4 +1,20 @@
 import { getCollection } from "astro:content";
+import statsJson from "@/content/projects/stats.json";
+
+/** Public numbers for a project, refreshed with `npm run stats`. */
+export type Stats = {
+  /** GitHub stars. */
+  stars?: number;
+  forks?: number;
+  releases?: number;
+  /** GitHub release downloads. */
+  downloads?: number;
+  /** Google Play installs, rounded down by Google. */
+  installs?: number;
+  /** Google Play rating out of 5. */
+  rating?: number;
+};
+const stats: Record<string, Stats> = statsJson;
 
 export async function getPosts() {
   return (await getCollection("blog", ({ data }) => !data.draft)).sort(
@@ -18,6 +34,7 @@ export async function getProjects() {
   );
   return projects.map((p) => ({
     ...p.data,
+    stats: stats[p.data.slug] ?? {},
     href:
       p.data.links.find((l) => l.title === "website")?.url ??
       p.data.links[0]?.url,

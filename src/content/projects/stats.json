@@ -1,0 +1,51 @@
+{
+  "tinypush": {
+    "stars": 3,
+    "downloads": 0,
+    "forks": 0,
+    "releases": 0
+  },
+  "pottery-circle": {
+    "installs": 500,
+    "rating": 3.9
+  },
+  "largo": {
+    "installs": 10,
+    "rating": 4.3
+  },
+  "kiri": {
+    "installs": 100,
+    "rating": 3.7
+  },
+  "cleanswipe": {
+    "installs": 5,
+    "rating": 4.7
+  },
+  "squeeze": {
+    "installs": 10
+  },
+  "formfit": {
+    "installs": 50,
+    "rating": 4.3
+  },
+  "ranobem": {
+    "stars": 6,
+    "downloads": 129,
+    "forks": 1,
+    "releases": 8
+  },
+  "music-player-lite": {
+    "installs": 10000,
+    "rating": 4.2,
+    "stars": 146,
+    "downloads": 9192,
+    "forks": 27,
+    "releases": 17
+  },
+  "ranobe": {
+    "stars": 271,
+    "downloads": 12975,
+    "forks": 14,
+    "releases": 18
+  }
+}
