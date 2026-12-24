@@ -42,6 +42,12 @@ const ogImage = await getImage({
   height: ogSize,
   format: iconFormat,
 });
+
+const onGithub = new URL(app.getUrl).hostname === "github.com";
+const store = onGithub ? "GitHub" : "Google Play";
+const storeIcon = onGithub
+  ? "M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"
+  : "M5 3.5v17a1 1 0 0 0 1.5.86l14.5-8.5a1 1 0 0 0 0-1.72L6.5 2.64A1 1 0 0 0 5 3.5Z";
 ---
 
 <!doctype html>
@@ -77,7 +83,7 @@ const ogImage = await getImage({
       <nav>
         <a href="#features">Features</a>
         <a href={privacyUrl}>Privacy</a>
-        <a class="btn btn-sm" href={app.playUrl} rel="noopener">
+        <a class="btn btn-sm" href={app.getUrl} rel="noopener">
           Get the app
         </a>
       </nav>
@@ -90,20 +96,18 @@ const ogImage = await getImage({
           <h1>{app.tagline}</h1>
           <p class="lede">{app.lede}</p>
           <div class="ctas">
-            <a class="btn btn-play" href={app.playUrl} rel="noopener">
+            <a class="btn btn-play" href={app.getUrl} rel="noopener">
               <svg
                 viewBox="0 0 24 24"
                 width="22"
                 height="22"
                 aria-hidden="true"
               >
-                <path
-                  d="M5 3.5v17a1 1 0 0 0 1.5.86l14.5-8.5a1 1 0 0 0 0-1.72L6.5 2.64A1 1 0 0 0 5 3.5Z"
-                  fill="currentColor"
-                ></path>
+                <path d={storeIcon} fill="currentColor"></path>
               </svg>
               <span>
-                <small>Get it on</small>Google Play
+                <small>Get it on</small>
+                {store}
               </span>
             </a>
             {app.extraLinks?.map((l) => (
@@ -301,16 +305,14 @@ const ogImage = await getImage({
             class="cta-icon"
           />
           <h2>Try {app.name} today</h2>
-          <p>Free on Google Play.</p>
-          <a class="btn btn-play" href={app.playUrl} rel="noopener">
+          <p>Free on {store}.</p>
+          <a class="btn btn-play" href={app.getUrl} rel="noopener">
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-              <path
-                d="M5 3.5v17a1 1 0 0 0 1.5.86l14.5-8.5a1 1 0 0 0 0-1.72L6.5 2.64A1 1 0 0 0 5 3.5Z"
-                fill="currentColor"
-              ></path>
+              <path d={storeIcon} fill="currentColor"></path>
             </svg>
             <span>
-              <small>Get it on</small>Google Play
+              <small>Get it on</small>
+              {store}
             </span>
           </a>
         </div>
